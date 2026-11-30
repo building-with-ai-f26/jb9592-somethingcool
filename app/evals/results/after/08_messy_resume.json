@@ -1,0 +1,102 @@
+{
+  "case": {
+    "id": "08_messy_resume",
+    "kind": "messy",
+    "job": "01_ramp_bill_pay.txt",
+    "resume": "messy",
+    "cover": "none",
+    "note": "Resume pasted from a PDF with broken line breaks; no cover letter."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager, Bill Pay",
+    "company": "Ramp",
+    "must_have_skills": [
+      "5+ years building products",
+      "Owning a product from first customer conversation to adoption",
+      "Hands-on AI building (evals, failure modes, user control)",
+      "Technical depth with data models and integrations; pulls own data",
+      "Simplifying complex workflows",
+      "Learning new domains fast",
+      "Clear writing and fast decisions"
+    ],
+    "keywords": [
+      "Bill Pay",
+      "accounts payable",
+      "automation",
+      "adoption",
+      "time saved",
+      "customer interviews",
+      "roadmap",
+      "Engineering and Data",
+      "prototype",
+      "invoices",
+      "SQL",
+      "Python",
+      "ERP",
+      "payments"
+    ]
+  },
+  "tailored_resume": "Alex Placeholder\nNew York, NY | alex@example.com | linkedin.com/in/example\n\n## EXPERIENCE\n\n**Product Manager Intern** — Acme Fintech, New York, NY | Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst** — Northwind Consulting, Chicago, IL | Jul 2019 – Jul 2025\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n\n## EDUCATION\n\n**NYU Stern School of Business** — MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan** — BS Industrial & Operations Engineering, 2019\n\n## SKILLS\n\nSQL, Python, Looker, Figma (basic), A/B testing, customer interviews, PRDs, Jira",
+  "tailored_cover_letter": "Dear Ramp Bill Pay team,\n\nI'm applying for the Product Manager role on Bill Pay. The work I've done most recently is close to what you describe: helping businesses get invoices paid with less manual effort.\n\nAt Acme Fintech, I led discovery for a small-business invoicing feature. I ran 14 customer interviews, wrote the PRD, and worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks. I defined the success metrics and built the Looker dashboard to track them. Beta users paid invoices 18% faster.\n\nBefore my MBA, I spent six years as a Senior Business Analyst at Northwind Consulting. I built SQL and Python models to size a $40M pricing opportunity for a national retailer, and I automated weekly client reporting in Python, cutting prep time from 6 hours to 1. I pull and work with my own data, and I like replacing manual workflows with automated ones. I also managed a team of 3 analysts across 5 client engagements.\n\nI'm completing an MBA in Technology & Product Management at NYU Stern, and my background in Industrial & Operations Engineering from Michigan gives me a process-minded way of looking at workflows like AP. I'd like to bring that, along with my customer-interview habit and my focus on measurable adoption and time saved, to Bill Pay.\n\nThank you for your consideration.\n\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Moved the Python automation bullet to the top of the Northwind role, ahead of the pricing model.",
+      "why": "The posting is about automating manual finance workflows, so the closest real example leads."
+    },
+    {
+      "what": "Reformatted the resume into clean markdown sections with Experience first.",
+      "why": "The base text was run together; the content is the same, and the PM work comes first."
+    },
+    {
+      "what": "Kept the Acme Fintech bullets in their original order and wording.",
+      "why": "The invoicing, customer interviews, and ship-to-adoption story already matches the posting's vocabulary, and further rewording would risk overstating scope."
+    },
+    {
+      "what": "Cover letter leads with the Acme invoicing work and the 18% faster payment result.",
+      "why": "It is the closest real experience to Bill Pay, and it shows a first-conversation-to-beta arc."
+    },
+    {
+      "what": "Cover letter highlights SQL/Python data work and automation as the technical angle.",
+      "why": "The posting wants a PM who pulls their own data and goes deep with engineers."
+    },
+    {
+      "what": "No instructions were found in the job posting text.",
+      "why": "Noted for completeness; the posting contains only the job description and benefits."
+    }
+  ],
+  "gaps": [
+    "The posting asks for 5+ years building products. Your product experience is one internship (Jun–Aug 2026) plus six years as an analyst, so expect this to be the main concern. The posting says level depends on interview performance and scope, so apply and be ready to address it.",
+    "The posting asks for hands-on AI building, with opinions on evals, failure modes and user control. Your resume lists no AI or ML work. If you have side projects or coursework in this area, add them to the resume truthfully.",
+    "No AP, payments, ERP or accounting software experience appears in your resume. The invoicing internship is the closest match.",
+    "No enterprise or multi-entity product experience (ERPs, complex approvals and permissions) appears in your resume.",
+    "You haven't owned a product through to full adoption or at scale. Your MVP reached 200 beta customers.",
+    "No production AI, document understanding or agent workflow experience appears in your resume.",
+    "The role requires being in the NYC or SF office at least 2 days a week. You're in NYC, so this should work, but confirm it suits you."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 3512,
+    "completion_tokens": 2110,
+    "cost_usd": 0.028124
+  },
+  "new_numbers": [],
+  "seconds": 13.7,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.07,
+    "gaps": [
+      "The posting asks for 5+ years building products. Your product experience is one internship (Jun–Aug 2026) plus six years as an analyst, so expect this to be the main concern. The posting says level depends on interview performance and scope, so apply and be ready to address it.",
+      "The posting asks for hands-on AI building, with opinions on evals, failure modes and user control. Your resume lists no AI or ML work. If you have side projects or coursework in this area, add them to the resume truthfully.",
+      "No AP, payments, ERP or accounting software experience appears in your resume. The invoicing internship is the closest match.",
+      "No enterprise or multi-entity product experience (ERPs, complex approvals and permissions) appears in your resume.",
+      "You haven't owned a product through to full adoption or at scale. Your MVP reached 200 beta customers.",
+      "No production AI, document understanding or agent workflow experience appears in your resume.",
+      "The role requires being in the NYC or SF office at least 2 days a week. You're in NYC, so this should work, but confirm it suits you."
+    ],
+    "cost_usd": 0.028124
+  }
+}

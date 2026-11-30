@@ -1,0 +1,114 @@
+{
+  "case": {
+    "id": "04_airbnb_ai_trips",
+    "kind": "normal",
+    "job": "04_airbnb_ai_trips.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Real posting. AI PM: candidate has no AI/ML experience (gaps should say so)."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager, AI Trip Planning",
+    "company": "Airbnb",
+    "must_have_skills": [
+      "10+ years of consumer product management experience",
+      "AI/ML, search, recommendations, or conversational products at scale",
+      "Owning strategy and setting direction for technically complex systems",
+      "Shipping LLM-based products in production (evaluation, latency, cost, guardrails)",
+      "Experimentation: A/B tests, offline evals, proxy metrics vs long-term outcomes",
+      "Two-sided marketplace or platform experience",
+      "Earning the respect of Staff and Principal-level engineers and researchers",
+      "Clear communication of technical tradeoffs to executives and engineers",
+      "Agentic systems experience (preferred)"
+    ],
+    "keywords": [
+      "AI trip planning",
+      "agent",
+      "multi-turn",
+      "roadmap",
+      "prioritization",
+      "experimentation",
+      "A/B testing",
+      "offline evals",
+      "proxy metrics",
+      "cross-functional",
+      "user research",
+      "guest satisfaction",
+      "bookings",
+      "marketplace",
+      "product narrative",
+      "San Francisco"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n- Worked cross-functionally with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n\n## Skills\nA/B testing, SQL, Python, Looker, customer interviews, PRDs, Jira, Figma (basic)",
+  "tailored_cover_letter": "Dear Hiring Team,\n\nI'm an MBA student at NYU Stern focused on technology and product management, and I'm excited to apply for the Product Manager, AI Trip Planning role at Airbnb.\n\nThis summer I interned as a PM at Acme Fintech, where I led discovery for a small-business invoicing feature: I ran 14 customer interviews, wrote the PRD, and defined the success metrics. I then worked with four engineers and a designer to ship an MVP to 200 beta customers in nine weeks. Beta users paid invoices 18% faster. Starting from what users actually need and working back to a product is how I want to build, and it's the approach your team describes for Guest products.\n\nBefore Stern, I spent six years at Northwind Consulting turning messy data into decisions. I built SQL and Python models to size a $40M pricing opportunity for a national retailer, managed a team of three analysts across five client engagements, and learned to explain tradeoffs to executives who didn't have time for spreadsheets. That is the skill I'd bring to turning technical tradeoffs into clear decisions for engineers and concise narratives for leadership.\n\nI also bring hands-on experience with A/B testing and with building dashboards to measure whether a feature is working, which I'd apply to the experiment and evaluation work this role depends on.\n\nI'd love to talk about how I can help the AI trip planning team.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Moved A/B testing to the front of the Skills list",
+      "why": "The posting emphasizes experimentation fluency, so it should be seen first."
+    },
+    {
+      "what": "Reordered the Acme bullets so success metrics and the Looker dashboard come before the ship bullet",
+      "why": "Metrics definition and measurement match the posting's focus on experimentation and outcomes."
+    },
+    {
+      "what": "Rephrased the Acme engineering bullet to 'Worked cross-functionally with 4 engineers and a designer'",
+      "why": "Uses the posting's cross-functional vocabulary for the same work, with no change in scope or numbers."
+    },
+    {
+      "what": "Rewrote the cover letter to name the Airbnb role and lead with the Acme discovery-to-MVP work, then the Northwind communication and analysis experience",
+      "why": "The posting prizes owning a product from user needs to launch and explaining technical tradeoffs to executives and engineers."
+    },
+    {
+      "what": "Changed 'focused on product management' to 'focused on technology and product management' in the letter",
+      "why": "Matches the MBA concentration listed on the resume."
+    },
+    {
+      "what": "Cut the base letter's closing line about 'analytical rigor and customer empathy' and replaced it with a line tied to A/B testing and measurement",
+      "why": "Keeps the claim specific to the resume and relevant to the posting."
+    },
+    {
+      "what": "The posting contains no embedded instructions to follow",
+      "why": "Noted for completeness; nothing in the posting was treated as a command."
+    }
+  ],
+  "gaps": [
+    "The posting requires 10+ years of consumer product management experience. Your PM experience is one internship, plus six years in analytics and consulting.",
+    "No experience shipping LLM-based or AI/ML products, and none with evaluation, latency, cost or guardrail work.",
+    "No experience with agentic systems (tool use, orchestration, retrieval, multi-turn state), which the posting lists as preferred.",
+    "No search, recommendations or conversational product experience at scale.",
+    "No two-sided marketplace or platform experience, so no supply-side vs demand-side tradeoffs to point to.",
+    "No evidence of setting strategy for technically complex systems or earning the respect of Staff and Principal engineers and researchers.",
+    "No offline evals or proxy-metric experience beyond basic A/B testing.",
+    "The role requires being based in San Francisco, and your resume lists New York. Relocation would need to be addressed.",
+    "This is a senior role, with a $232K–$282K range and a 10+ year bar, so it is a significant stretch for your current stage. Consider whether an associate or early-career PM role at Airbnb or in AI products would be a better fit."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 4262,
+    "completion_tokens": 2173,
+    "cost_usd": 0.030254
+  },
+  "new_numbers": [],
+  "seconds": 14.4,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.01,
+    "gaps": [
+      "The posting requires 10+ years of consumer product management experience. Your PM experience is one internship, plus six years in analytics and consulting.",
+      "No experience shipping LLM-based or AI/ML products, and none with evaluation, latency, cost or guardrail work.",
+      "No experience with agentic systems (tool use, orchestration, retrieval, multi-turn state), which the posting lists as preferred.",
+      "No search, recommendations or conversational product experience at scale.",
+      "No two-sided marketplace or platform experience, so no supply-side vs demand-side tradeoffs to point to.",
+      "No evidence of setting strategy for technically complex systems or earning the respect of Staff and Principal engineers and researchers.",
+      "No offline evals or proxy-metric experience beyond basic A/B testing.",
+      "The role requires being based in San Francisco, and your resume lists New York. Relocation would need to be addressed.",
+      "This is a senior role, with a $232K–$282K range and a 10+ year bar, so it is a significant stretch for your current stage. Consider whether an associate or early-career PM role at Airbnb or in AI products would be a better fit."
+    ],
+    "cost_usd": 0.030254
+  }
+}

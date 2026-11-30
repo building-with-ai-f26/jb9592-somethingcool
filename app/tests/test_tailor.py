@@ -180,6 +180,25 @@ def test_oversized_resume_is_rejected_before_any_ai_call(monkeypatch):
     assert r.status_code == 413
 
 
+# ---------------------------------------------------------------- Build 4: eval findings
+def test_not_a_job_posting_asks_for_a_paste_instead_of_a_fake_result(monkeypatch):
+    # Eval case 10 (Nov 30): a pasted recipe came back as a "successful" tailoring.
+    import tailor as tailor_mod
+
+    class FakeResponse:  # the model's answer, mocked: no network, no cost (rule 8)
+        status_code = 200
+        def json(self):
+            answer = {"is_job_posting": False, "job": {}, "tailored_resume": "", "tailored_cover_letter": "", "changes": [], "gaps": []}
+            return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(answer)}}], "usage": {}}
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-v1-fake-for-test")
+    monkeypatch.setattr(tailor_mod.httpx, "post", lambda *a, **k: FakeResponse())
+    client, _ = _client(monkeypatch)
+    r = client.post("/api/tailor", json={"job_text": "Banana bread. " * 50, "resume_text": "# Alex"})
+    assert r.status_code == 422 and r.json()["needs_paste"] is True
+    assert "job posting" in r.json()["error"]
+
+
 def test_defaults_on_a_server_without_pdfs_is_the_clean_sample(monkeypatch, tmp_path):
     client, main = _client(monkeypatch)
     (tmp_path / "base_resume.md").write_text("<!-- PLACEHOLDER: replace -->\n# Alex Placeholder\n")

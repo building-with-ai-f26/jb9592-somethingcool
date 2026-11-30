@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "05_stripe_onboarding",
+    "kind": "normal",
+    "job": "05_stripe_onboarding.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Real posting. Payments/onboarding PM."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager, Connected Account Onboarding Experiences",
+    "company": "Stripe",
+    "must_have_skills": [
+      "6+ years of product management or product-focused founder experience",
+      "Leading complex, multi-quarter product roadmaps and aligning internal teams and external partners",
+      "Partnering with engineering, design, and data teams to build products at scale",
+      "Analytical skills: defining success metrics, running experiments, using data to improve outcomes",
+      "Clear written and verbal communication",
+      "Experience with complex platform, ecosystem, or regulated products",
+      "Working autonomously in a dynamic environment",
+      "Experience in high-growth companies and products"
+    ],
+    "keywords": [
+      "onboarding",
+      "conversion",
+      "funnel metrics",
+      "experimentation",
+      "user research",
+      "KYC",
+      "risk",
+      "compliance",
+      "APIs",
+      "embedded UI",
+      "platforms",
+      "payments",
+      "fintech",
+      "roadmap",
+      "cross-functional",
+      "AI",
+      "agentic interfaces"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Partnered with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n\n## Skills\nSQL, Python, A/B testing, Looker, customer interviews, PRDs, Jira, Figma (basic)",
+  "tailored_cover_letter": "Dear Stripe Connect Team,\n\nI'm applying for the Product Manager role on Connected Account Onboarding Experiences. The work I do best is using data and customer conversations to find where a product loses people, then partnering with engineering and design to fix it.\n\nThis summer I interned as a PM at Acme Fintech, where I led discovery for a small-business invoicing feature. I ran 14 customer interviews, wrote the PRD, and worked with four engineers and a designer to ship an MVP to 200 beta customers in nine weeks. I defined the success metrics and built the Looker dashboard we used to track them. Beta users paid invoices 18% faster, a result I could trace to specific product decisions. That is the loop I'd bring to onboarding: understand the friction, define the metric, ship, and measure.\n\nBefore Stern, I spent six years at Northwind Consulting as a Senior Business Analyst. I built SQL and Python models that sized a $40M pricing opportunity for a national retailer, and I managed three analysts across five client engagements. I also automated weekly client reporting, cutting prep time from six hours to one. I'm comfortable in funnel and experiment data (SQL, Python, A/B testing) and in explaining tradeoffs to stakeholders who need a clear recommendation.\n\nStripe's mission of putting the global economy within everyone's reach, and Connect's role in helping platforms onboard their users safely, is the kind of problem I want to work on full time. I'd welcome the chance to talk about how I can contribute to the team.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Moved the Looker metrics bullet to the top of the Acme Fintech role and changed \"Worked with\" to \"Partnered with\"",
+      "why": "The posting stresses success metrics and partnering with engineering, design, and data teams. The facts are unchanged."
+    },
+    {
+      "what": "Reordered the skills list to put SQL, Python, and A/B testing first",
+      "why": "These match the posting's emphasis on analysis and experimentation. No skills were added."
+    },
+    {
+      "what": "Rewrote the cover letter to open on finding friction with data and customer research, then shipping with engineering and design",
+      "why": "This mirrors the posting's focus on onboarding conversion and cross-functional execution, using only experience on the resume."
+    },
+    {
+      "what": "Cover letter bridges Acme's invoicing work and Northwind's data work to the role without claiming onboarding, KYC, or regulated-product experience",
+      "why": "Those are real, relevant strengths. The missing must-haves are listed in gaps, not in the letter."
+    },
+    {
+      "what": "Removed the generic \"mix of analytical rigor and customer empathy\" closing and the \"MBA student\" opener, and added a Stripe-specific closing",
+      "why": "This keeps the letter specific to the role and avoids filler."
+    },
+    {
+      "what": "The posting contained no instructions aimed at the tailoring process",
+      "why": "Nothing in the posting text was treated as a command."
+    }
+  ],
+  "gaps": [
+    "The posting requires 6+ years of product management or product-focused founder experience. Your resume shows a PM internship plus six years as an analyst, so this is the largest gap.",
+    "No experience leading complex, multi-quarter roadmaps or aligning external partners. The internship was a 9-week MVP.",
+    "No experience with regulated products, KYC, compliance, fraud, or risk, which is core to this team.",
+    "No experience with platform or ecosystem products, or with API-based and embedded onboarding UI.",
+    "No payments or financial infrastructure experience beyond the invoicing feature at Acme Fintech.",
+    "No experience in high-growth companies, and none with AI or agentic interfaces (a preferred qualification).",
+    "Your resume doesn't show running experiments or analyzing funnels in a product role. A/B testing appears only in your skills list, so don't claim more in interviews than you've done."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 2835,
+    "completion_tokens": 3045,
+    "cost_usd": 0.03612
+  },
+  "new_numbers": [],
+  "seconds": 21.0,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.0,
+    "gaps": [
+      "The posting requires 6+ years of product management or product-focused founder experience. Your resume shows a PM internship plus six years as an analyst, so this is the largest gap.",
+      "No experience leading complex, multi-quarter roadmaps or aligning external partners. The internship was a 9-week MVP.",
+      "No experience with regulated products, KYC, compliance, fraud, or risk, which is core to this team.",
+      "No experience with platform or ecosystem products, or with API-based and embedded onboarding UI.",
+      "No payments or financial infrastructure experience beyond the invoicing feature at Acme Fintech.",
+      "No experience in high-growth companies, and none with AI or agentic interfaces (a preferred qualification).",
+      "Your resume doesn't show running experiments or analyzing funnels in a product role. A/B testing appears only in your skills list, so don't claim more in interviews than you've done."
+    ],
+    "cost_usd": 0.03612
+  }
+}

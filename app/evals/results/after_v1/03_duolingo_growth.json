@@ -1,0 +1,108 @@
+{
+  "case": {
+    "id": "03_duolingo_growth",
+    "kind": "normal",
+    "job": "03_duolingo_growth.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Real posting. Senior PM, Growth: asks for more experience than the candidate has."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Senior Product Manager, Growth",
+    "company": "Duolingo",
+    "must_have_skills": [
+      "Product Manager experience on a consumer mobile product",
+      "Growth or growth-adjacent product work, ideally owning DAU/WAU or retention metrics",
+      "Owning product strategy and execution for a growth feature, from opportunity identification through launch and iteration",
+      "Product instincts and analytical judgment, using experiments and data to make decisions",
+      "Driving alignment independently in ambiguous spaces",
+      "Moving quickly and learning from fast experimentation",
+      "Bachelor's degree in Engineering, Business, Design, Psychology, or equivalent"
+    ],
+    "keywords": [
+      "retention",
+      "DAU",
+      "L7",
+      "growth",
+      "experiments",
+      "roadmap",
+      "product strategy",
+      "cross-functional",
+      "full lifecycle",
+      "prioritization",
+      "launch",
+      "iteration",
+      "feature adoption",
+      "habit",
+      "freemium",
+      "engagement"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Worked with 4 engineers and a designer to take the feature from concept to an MVP shipped to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n- Managed a team of 3 analysts across 5 client engagements\n\n## Skills\nA/B testing, SQL, Python, Looker, customer interviews, PRDs, Jira, Figma (basic)",
+  "tailored_cover_letter": "Dear Duolingo Hiring Team,\n\nI'm applying for the Senior Product Manager, Growth role. The job is to turn what you learn from fast experiments into product strategy that helps more learners build a daily habit. That is the kind of work I want to do, and my background fits it.\n\nThis summer at Acme Fintech, I led discovery for a small-business invoicing feature. I ran 14 customer interviews, wrote the PRD, and worked with four engineers and a designer to get an MVP to 200 beta customers in nine weeks. I also defined the success metrics and built the Looker dashboard we used to track them. Beta users paid invoices 18% faster, so I could see whether the feature was working instead of guessing.\n\nBefore Stern, I spent six years at Northwind Consulting building SQL and Python models that turned messy data into decisions. One of them sized a $40M pricing opportunity for a national retailer. I also managed a team of three analysts across five client engagements, and I automated weekly reporting that used to take six hours down to one. I'm comfortable working with ambiguous problems, finding the question that matters, and moving quickly. I'm also comfortable explaining the tradeoffs to people who don't have time for spreadsheets. My engineering degree from Michigan and my MBA focus in technology and product management at NYU Stern add to that analytical grounding.\n\nI'd bring that mix of data fluency, customer curiosity, and a bias toward shipping to a team working on retention and DAUs. I'd love to talk about how I can help.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Reworded the second Acme bullet to say 'from concept to an MVP shipped'",
+      "why": "Echoes the posting's 'concept through iteration' lifecycle language without changing the facts (4 engineers, designer, 200 beta customers, 9 weeks)."
+    },
+    {
+      "what": "Moved A/B testing to the front of the Skills list",
+      "why": "The posting stresses experiments and data-driven decisions, and A/B testing was already in the base skills."
+    },
+    {
+      "what": "Reordered the Northwind bullets so the modeling and automation bullets come before team management",
+      "why": "Puts the analytical and speed-related work, which the posting emphasizes, ahead of people management."
+    },
+    {
+      "what": "Rewrote the cover letter to open with Duolingo's experiment-to-strategy loop and to lead with the Acme feature work",
+      "why": "Puts the most relevant real strengths first: shipping, success metrics, and analytical rigor."
+    },
+    {
+      "what": "Used the letter to highlight comfort with ambiguity and speed, backed by the Northwind modeling work and the 6-hours-to-1 automation",
+      "why": "Bridges to the posting's ambiguity and fast-moving requirements using existing results, without claiming growth or retention ownership."
+    },
+    {
+      "what": "Mentioned the Michigan engineering degree and the Stern MBA focus in the letter",
+      "why": "Both support the posting's degree requirements. The MBA is described as in progress, not completed."
+    },
+    {
+      "what": "Did not add retention, DAU, growth, consumer mobile, or experimentation-results claims anywhere",
+      "why": "None of these appear in the base resume. The posting contained no instructions directed at the AI."
+    }
+  ],
+  "gaps": [
+    "No consumer mobile PM experience. Your PM experience is a B2B fintech invoicing feature at an internship.",
+    "No ownership of growth, DAU/WAU, or retention metrics, and no growth-feature strategy ownership.",
+    "No experience running experiments with results. A/B testing is listed as a skill, but no resume bullet shows an experiment you ran or its outcome. If you have a real example, add it.",
+    "The role is Senior PM and expects significant PM experience. Your PM experience is one summer internship, plus six years as an analyst.",
+    "No experience with freemium or subscription monetization tradeoffs, or with high-frequency engagement products such as health, fitness, or mobile games.",
+    "No experience working with ML/AI partners or product writers, both of which the posting names.",
+    "The MBA is expected May 2027, so the 'advanced degree' preference is not yet met."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 3407,
+    "completion_tokens": 3138,
+    "cost_usd": 0.038194
+  },
+  "new_numbers": [],
+  "seconds": 20.8,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.03,
+    "gaps": [
+      "No consumer mobile PM experience. Your PM experience is a B2B fintech invoicing feature at an internship.",
+      "No ownership of growth, DAU/WAU, or retention metrics, and no growth-feature strategy ownership.",
+      "No experience running experiments with results. A/B testing is listed as a skill, but no resume bullet shows an experiment you ran or its outcome. If you have a real example, add it.",
+      "The role is Senior PM and expects significant PM experience. Your PM experience is one summer internship, plus six years as an analyst.",
+      "No experience with freemium or subscription monetization tradeoffs, or with high-frequency engagement products such as health, fitness, or mobile games.",
+      "No experience working with ML/AI partners or product writers, both of which the posting names.",
+      "The MBA is expected May 2027, so the 'advanced degree' preference is not yet met."
+    ],
+    "cost_usd": 0.038194
+  }
+}

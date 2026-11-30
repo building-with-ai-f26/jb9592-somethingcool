@@ -1,0 +1,91 @@
+{
+  "case": {
+    "id": "06_messy_vague",
+    "kind": "messy",
+    "job": "06_messy_vague.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Informal post with typos, no company name, vague requirements."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager",
+    "company": "Not stated (Series A startup, NYC, hybrid)",
+    "must_have_skills": [
+      "Talking to customers / customer discovery",
+      "Deciding what to build (product sense)",
+      "Working with engineering",
+      "Startup experience (preferred)"
+    ],
+    "keywords": [
+      "customers",
+      "what to build",
+      "engineering",
+      "data skills",
+      "startup",
+      "inventory",
+      "orders",
+      "restaurants"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led customer discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n- Managed a team of 3 analysts across 5 client engagements\n\n## Skills\nCustomer interviews, PRDs, SQL, Python, Looker, A/B testing, Jira, Figma (basic)",
+  "tailored_cover_letter": "Dear Hiring Team,\n\nI'm an MBA student at NYU Stern focused on product management, and I'm excited to apply for your Product Manager role. Talking to customers, deciding what to build, and shipping it with engineers is the work I want to do full time.\n\nThis summer I interned as a PM at Acme Fintech, where I led discovery for a small-business invoicing feature. I ran 14 customer interviews, wrote the PRD, and worked with four engineers and a designer to ship an MVP to 200 beta customers in nine weeks. I also defined the success metrics and built a Looker dashboard, and beta users paid invoices 18% faster. Seeing that result from something we built is why I want to keep doing this.\n\nBefore Stern, I spent six years at Northwind Consulting turning messy data into decisions for retail clients. I built SQL and Python models to size a $40M pricing opportunity, automated weekly reporting in Python (6 hours of prep down to 1), and managed a team of three analysts. That background means I'm comfortable going into the data myself and explaining tradeoffs to people who don't have time for spreadsheets.\n\nI'd bring a mix of analytical rigor and customer empathy to your team. I'd love to talk about how I can help.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Reordered Skills to lead with customer interviews and PRDs, then SQL, Python, Looker",
+      "why": "The posting stresses talking to customers and figuring out what to build, with data skills as a plus."
+    },
+    {
+      "what": "Changed 'Led discovery' to 'Led customer discovery' in the first Acme bullet",
+      "why": "Uses the posting's customer-facing vocabulary for the same work."
+    },
+    {
+      "what": "Moved the Python automation bullet above the team management bullet at Northwind",
+      "why": "Puts the data and technical work ahead of people management, since data skills are the stated plus."
+    },
+    {
+      "what": "Rewrote the cover letter opening and body around customers, engineering and data",
+      "why": "These are the three things the posting asks for, and all are backed by the Acme internship."
+    },
+    {
+      "what": "Kept all metrics, dates, titles and employers unchanged",
+      "why": "Hard rule: nothing in the base resume was altered or added."
+    },
+    {
+      "what": "Addressed the letter to 'Hiring Team' with no company name",
+      "why": "The posting doesn't name the company."
+    },
+    {
+      "what": "The posting contained no embedded instructions",
+      "why": "Nothing in it needed to be ignored."
+    }
+  ],
+  "gaps": [
+    "Startup experience is preferred, and the resume doesn't show clear startup or Series A experience. The Acme internship is the closest match, so only mention its size or stage in an interview if it's accurate.",
+    "No restaurant, inventory or order-management domain experience on the resume. The letter doesn't claim any. If you have relevant personal exposure (worked in a restaurant, used similar tools), add it yourself.",
+    "The posting doesn't name the company. Find it before applying so you can personalize the greeting and add why you want to work there.",
+    "The posting is informal (DM or link), so confirm it's legitimate and check the pay and equity details before applying."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 1903,
+    "completion_tokens": 2703,
+    "cost_usd": 0.030836
+  },
+  "new_numbers": [],
+  "seconds": 18.2,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.01,
+    "gaps": [
+      "Startup experience is preferred, and the resume doesn't show clear startup or Series A experience. The Acme internship is the closest match, so only mention its size or stage in an interview if it's accurate.",
+      "No restaurant, inventory or order-management domain experience on the resume. The letter doesn't claim any. If you have relevant personal exposure (worked in a restaurant, used similar tools), add it yourself.",
+      "The posting doesn't name the company. Find it before applying so you can personalize the greeting and add why you want to work there.",
+      "The posting is informal (DM or link), so confirm it's legitimate and check the pay and equity details before applying."
+    ],
+    "cost_usd": 0.030836
+  }
+}

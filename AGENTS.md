@@ -17,6 +17,7 @@ app/                      Tailor web app (runs locally)
   data/                   Base resume + cover letter. *.pdf with "resume"/"cover" in the name wins over the .md
                           placeholders. PDFs are gitignored (personal info stays off GitHub).
   tests/test_tailor.py    Deterministic tests (no network, no API key)
+  evals/                  Build 4 model eval: 10 cases, runner, before/after outputs, rubric scores
   requirements.txt        Python dependencies
   run.sh                  One-command launcher (creates app/.venv on first run)
   ratelimit.py            Per-visitor + site-wide daily limits on the paid AI route
@@ -36,7 +37,7 @@ SECURITY.md               Build 3 security audit results
 - **Install dependencies:** handled by `./app/run.sh` on first run (creates `app/.venv`, installs `app/requirements.txt`)
 - **Run locally:** `./app/run.sh` → http://127.0.0.1:8000
 - **Run deterministic tests:** `app/.venv/bin/pytest app/tests`
-- **Run model evals:** not yet (Build 4)
+- **Run model evals (costs ~$0.25, real model):** `cd app && .venv/bin/python evals/run_eval.py <label>` runs the 10 cases in `app/evals/cases.json` and saves outputs to `app/evals/results/<label>/`. Re-score saved outputs for free with `--recheck`. Rubric scores are given by reading outputs: `app/evals/scores.json`.
 - **Cost logging:** each run prints `[tailor] run cost: {...}` (tokens + USD) in the server terminal.
 - **Testing PostHog with a headless browser (Playwright):** PostHog drops events from automated browsers as bots. In the test, call `posthog.set_config({opt_out_useragent_filter: true})`. Don't put that in app code.
 

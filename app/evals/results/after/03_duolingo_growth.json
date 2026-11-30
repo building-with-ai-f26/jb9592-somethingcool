@@ -1,0 +1,99 @@
+{
+  "case": {
+    "id": "03_duolingo_growth",
+    "kind": "normal",
+    "job": "03_duolingo_growth.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Real posting. Senior PM, Growth: asks for more experience than the candidate has."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Senior Product Manager, Growth",
+    "company": "Duolingo",
+    "must_have_skills": [
+      "Product Manager experience on a consumer mobile product",
+      "Growth product work, owning DAU/WAU or retention metrics",
+      "Owning product strategy and execution for a growth feature from concept through iteration",
+      "Experimentation and analytical judgment",
+      "Driving alignment independently in ambiguous spaces",
+      "Bachelor's degree in Engineering, Business, Design, Psychology, or equivalent"
+    ],
+    "keywords": [
+      "growth",
+      "retention",
+      "DAU",
+      "experiments",
+      "A/B testing",
+      "product strategy",
+      "roadmap",
+      "prioritization",
+      "cross-functional",
+      "launch",
+      "iteration",
+      "engineering",
+      "design",
+      "data"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature, from 14 customer interviews to the PRD\n- Worked cross-functionally with 4 engineers and a designer to take an MVP from concept to launch with 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard to analyze results; beta users paid invoices 18% faster\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n\n## Skills\nA/B testing, SQL, Python, Looker, customer interviews, PRDs, Jira, Figma (basic)",
+  "tailored_cover_letter": "Dear Hiring Team,\n\nI'm an MBA student at NYU Stern focused on technology and product management, and I'm excited to apply for the Senior Product Manager, Growth role at Duolingo.\n\nThis summer I interned as a PM at Acme Fintech, where I led discovery for an invoicing feature and took it from 14 customer interviews and a PRD to an MVP in the hands of 200 beta customers in 9 weeks. I worked with four engineers and a designer, defined the success metrics, and built a Looker dashboard to track results. Beta users paid invoices 18% faster, and seeing a measurable change in user behavior from something we shipped is why I want to do this full time.\n\nBefore Stern, I spent six years at Northwind Consulting as a Senior Business Analyst. I built SQL and Python models to size a $40M pricing opportunity for a national retailer, managed a team of three analysts across five client engagements, and automated weekly reporting in Python, cutting prep time from 6 hours to 1. I'm comfortable with A/B testing and using data to make decisions, and I learned to explain tradeoffs to executives who didn't have time for spreadsheets.\n\nI'd bring analytical rigor, customer empathy, and a habit of working closely with engineering and design to your team. I'd love to talk about how I can help.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Moved A/B testing to the front of the Skills list and moved Figma (basic) to the end",
+      "why": "Experimentation is central to the posting, and Figma is less relevant to it."
+    },
+    {
+      "what": "Rephrased Acme bullets with the posting's vocabulary: 'cross-functionally', 'concept to launch', 'analyze results'",
+      "why": "The posting emphasizes full-lifecycle ownership and cross-functional work, and these phrases describe the same work."
+    },
+    {
+      "what": "Kept all numbers, dates, titles and employers unchanged",
+      "why": "These are fixed facts from the base resume."
+    },
+    {
+      "what": "Rewrote the cover letter to lead with the Acme launch, the closest match to a product lifecycle, then the Northwind analytics work",
+      "why": "Puts the most relevant PM experience first and uses only facts from the resume."
+    },
+    {
+      "what": "Named the role and company in the cover letter and replaced 'focused on product management' with 'technology and product management'",
+      "why": "Personalizes the letter and matches the MBA concentration in the resume."
+    },
+    {
+      "what": "The posting contained no embedded instructions to the reader",
+      "why": "Nothing in it needed to be ignored."
+    }
+  ],
+  "gaps": [
+    "The posting wants significant experience as a PM on a consumer mobile product. Your only PM experience is a summer internship on a B2B fintech invoicing feature.",
+    "It asks for ownership of DAU/WAU or retention metrics. Your resume has no retention, engagement or DAU metrics.",
+    "It expects experience owning strategy and a roadmap for a growth feature through iteration. Your internship covered discovery to an MVP, not post-launch iteration or growth work.",
+    "Your resume lists A/B testing as a skill but gives no example of an experiment you ran. If you have a real one, add it.",
+    "The role is senior and you have a short stretch of PM experience, so you may be considered under-leveled.",
+    "No experience with high-frequency engagement products (gaming, fitness, wellness) or freemium and subscription monetization is shown."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 3551,
+    "completion_tokens": 2034,
+    "cost_usd": 0.027442
+  },
+  "new_numbers": [],
+  "seconds": 12.6,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.04,
+    "gaps": [
+      "The posting wants significant experience as a PM on a consumer mobile product. Your only PM experience is a summer internship on a B2B fintech invoicing feature.",
+      "It asks for ownership of DAU/WAU or retention metrics. Your resume has no retention, engagement or DAU metrics.",
+      "It expects experience owning strategy and a roadmap for a growth feature through iteration. Your internship covered discovery to an MVP, not post-launch iteration or growth work.",
+      "Your resume lists A/B testing as a skill but gives no example of an experiment you ran. If you have a real one, add it.",
+      "The role is senior and you have a short stretch of PM experience, so you may be considered under-leveled.",
+      "No experience with high-frequency engagement products (gaming, fitness, wellness) or freemium and subscription monetization is shown."
+    ],
+    "cost_usd": 0.027442
+  }
+}

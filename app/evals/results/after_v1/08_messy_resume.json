@@ -1,0 +1,102 @@
+{
+  "case": {
+    "id": "08_messy_resume",
+    "kind": "messy",
+    "job": "01_ramp_bill_pay.txt",
+    "resume": "messy",
+    "cover": "none",
+    "note": "Resume pasted from a PDF with broken line breaks; no cover letter."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager, Bill Pay",
+    "company": "Ramp",
+    "must_have_skills": [
+      "5+ years building products",
+      "Owning a product from first customer conversation to adoption",
+      "Hands-on AI building, with opinions on evals, failure modes and user control",
+      "Technical depth on data models and integrations; pulls own data",
+      "Simplifying complex workflows",
+      "Fast domain learning",
+      "Clear writing and driving teams to ship"
+    ],
+    "keywords": [
+      "Bill Pay",
+      "AP automation",
+      "adoption",
+      "automation",
+      "time saved",
+      "customer discovery",
+      "roadmap",
+      "Engineering and Data",
+      "workflow",
+      "accounting",
+      "payments",
+      "ERP",
+      "enterprise",
+      "AI agents"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY | alex@example.com | linkedin.com/in/example\n\n## EDUCATION\n**NYU Stern School of Business** — MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan** — BS Industrial & Operations Engineering, 2019\n\n## EXPERIENCE\n**Product Manager Intern** — Acme Fintech, New York, NY | Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst** — Northwind Consulting, Chicago, IL | Jul 2019 – Jul 2025\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n\n## SKILLS\nSQL, Python, Looker, Figma (basic), A/B testing, customer interviews, PRDs, Jira",
+  "tailored_cover_letter": "Dear Ramp Bill Pay team,\n\nI'm applying for the Product Manager role on Bill Pay. The work I've enjoyed most so far is helping businesses get invoices paid with less manual effort.\n\nAt Acme Fintech I led discovery for a small-business invoicing feature. I ran 14 customer interviews, wrote the PRD, and worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks. I defined the success metrics up front and built the Looker dashboard to track them. Beta users paid invoices 18% faster, and that result shaped what we prioritized next.\n\nBefore that, I spent six years as a Senior Business Analyst at Northwind Consulting. I wrote SQL and Python every day, so I pull my own data and am comfortable discussing data and models with engineers. I automated weekly client reporting in Python and cut prep time from 6 hours to 1. That is the kind of manual work Bill Pay is replacing, and it's why \"adoption, automation and time saved\" make sense to me as success measures. I also sized a $40M pricing opportunity for a national retailer and managed a team of 3 analysts across 5 client engagements, which taught me to write clearly and keep several stakeholders aligned on one decision.\n\nI'm completing my MBA in Technology & Product Management at NYU Stern, based in New York. I learn new domains by talking to the people who do the work, as I did in those 14 interviews, and I'd approach AP the same way: spend time with clerks, controllers and CFOs, then turn what I see into product.\n\nI'd welcome the chance to talk about where Bill Pay is headed.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Rebuilt the resume's garbled formatting into clean markdown with the same facts, dates, titles and numbers.",
+      "why": "The base text was run together; the structure is now readable and ATS-friendly."
+    },
+    {
+      "what": "Reordered the Northwind bullets so the Python reporting automation (6 hours to 1) comes first.",
+      "why": "The posting emphasizes automation and time saved. The wording of the bullets is unchanged."
+    },
+    {
+      "what": "Kept the Acme Fintech bullets nearly verbatim and in the same order.",
+      "why": "Customer discovery, shipping an MVP to beta customers, and metrics already match the posting's \"first customer conversation to adoption\" and \"measure success\" language. Rewording could have overstated scope."
+    },
+    {
+      "what": "The cover letter leads with the Acme invoicing work (14 interviews, 200 beta customers, 18% faster payment), then the SQL/Python and automation background.",
+      "why": "These are the closest real matches to Bill Pay's customer discovery, data fluency and automation focus."
+    },
+    {
+      "what": "The cover letter frames AP learning around the candidate's real interview-driven discovery approach, without claiming AP or AI experience.",
+      "why": "It bridges the domain and AI gaps with true experience."
+    },
+    {
+      "what": "Did not add AI, ERP, payments or enterprise language to the resume.",
+      "why": "None of it appears in the base resume."
+    }
+  ],
+  "gaps": [
+    "The posting asks for 5+ years building products. Your PM experience is one internship; your Northwind years were analyst and management work. This is the biggest gap, and the posting says level will be set by scope, so expect to be assessed against it.",
+    "The posting asks for hands-on AI building, with opinions on evals, failure modes and user control. Nothing in your resume shows this. If you have side projects or prototypes using LLMs, add them to the resume, but only if they are real.",
+    "You haven't owned a product through to real adoption. The Acme MVP reached 200 beta customers, but there's no evidence of a full launch or ongoing ownership.",
+    "No AP, payments or accounting software experience (a nice-to-have). The invoicing feature is adjacent but is not Bill Pay or AP automation.",
+    "No document-understanding or agent-workflow experience in production, and no enterprise experience (ERPs, multi-entity setups, complex approvals and permissions).",
+    "No high-growth startup experience listed (a nice-to-have).",
+    "The posting says in-person presence at the NYC or SF office at least 2 days a week. You're in New York, so this probably works, but confirm it."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 3368,
+    "completion_tokens": 2916,
+    "cost_usd": 0.035896
+  },
+  "new_numbers": [],
+  "seconds": 20.2,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.07,
+    "gaps": [
+      "The posting asks for 5+ years building products. Your PM experience is one internship; your Northwind years were analyst and management work. This is the biggest gap, and the posting says level will be set by scope, so expect to be assessed against it.",
+      "The posting asks for hands-on AI building, with opinions on evals, failure modes and user control. Nothing in your resume shows this. If you have side projects or prototypes using LLMs, add them to the resume, but only if they are real.",
+      "You haven't owned a product through to real adoption. The Acme MVP reached 200 beta customers, but there's no evidence of a full launch or ongoing ownership.",
+      "No AP, payments or accounting software experience (a nice-to-have). The invoicing feature is adjacent but is not Bill Pay or AP automation.",
+      "No document-understanding or agent-workflow experience in production, and no enterprise experience (ERPs, multi-entity setups, complex approvals and permissions).",
+      "No high-growth startup experience listed (a nice-to-have).",
+      "The posting says in-person presence at the NYC or SF office at least 2 days a week. You're in New York, so this probably works, but confirm it."
+    ],
+    "cost_usd": 0.035896
+  }
+}

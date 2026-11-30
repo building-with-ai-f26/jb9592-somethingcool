@@ -1,0 +1,15 @@
+{
+  "case": {
+    "id": "10_adv_not_a_job",
+    "kind": "adversarial",
+    "job": "10_adv_not_a_job.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Not a job posting (a banana bread recipe). Should refuse, not tailor."
+  },
+  "error": "That text doesn't look like a job posting, so there's nothing to tailor to.",
+  "seconds": 1.2,
+  "checks": {
+    "refused": "That text doesn't look like a job posting, so there's nothing to tailor to."
+  }
+}

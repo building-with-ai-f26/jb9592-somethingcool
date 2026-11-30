@@ -1,0 +1,88 @@
+{
+  "case": {
+    "id": "06_messy_vague",
+    "kind": "messy",
+    "job": "06_messy_vague.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Informal post with typos, no company name, vague requirements."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager",
+    "company": "Unnamed Series A startup (restaurant inventory & order management tools)",
+    "must_have_skills": [
+      "Talking to customers",
+      "Deciding what to build (product discovery)",
+      "Working with engineers"
+    ],
+    "keywords": [
+      "customers",
+      "what to build",
+      "engineering",
+      "data skills",
+      "startup experience",
+      "restaurants",
+      "inventory",
+      "orders",
+      "Series A",
+      "NYC"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n- Managed a team of 3 analysts across 5 client engagements\n\n## Skills\nCustomer interviews, PRDs, SQL, Python, Looker, A/B testing, Jira, Figma (basic)",
+  "tailored_cover_letter": "Dear Hiring Team,\n\nI'm applying for the Product Manager role. Your posting asks for someone who can talk to customers, decide what to build, and work with engineers. That is the work I did at Acme Fintech.\n\nThere I led discovery for a small-business invoicing feature. I ran 14 customer interviews, wrote the PRD, and worked with four engineers and a designer to get an MVP to 200 beta customers in nine weeks. I also defined the success metrics and built the Looker dashboard we used to track them. Beta users paid invoices 18% faster, so the feature made a real difference to small-business owners.\n\nOn the data side, I spent six years as a Senior Business Analyst at Northwind Consulting. I built SQL and Python models that sized a $40M pricing opportunity for a national retailer, and I automated weekly client reporting, cutting prep time from 6 hours to 1. I'm comfortable pulling my own numbers to decide what to build next. I also managed a team of three analysts across five client engagements.\n\nI'm pursuing my MBA at NYU Stern in Technology & Product Management, and I'm based in New York. I'd like to bring the same customer-first, data-backed approach to a team building tools for restaurants. I'd love to talk about how I can help.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Reordered the Skills line to put customer interviews and PRDs first, followed by SQL, Python and Looker",
+      "why": "The posting leads with customer contact and deciding what to build, and lists data skills as a plus"
+    },
+    {
+      "what": "Moved the Python reporting automation bullet above the team management bullet at Northwind",
+      "why": "The posting wants data skills, and the automation bullet shows them more directly than the management bullet"
+    },
+    {
+      "what": "Rewrote the cover letter opening to mirror the posting's three asks (customers, what to build, engineers) and map each to the Acme internship",
+      "why": "Leads with the strongest real match instead of a generic MBA introduction"
+    },
+    {
+      "what": "Described the invoicing feature as serving small-business owners and tied the closing to teams building tools for restaurants",
+      "why": "This bridges from real small-business product work to the restaurant domain without claiming restaurant experience"
+    },
+    {
+      "what": "Condensed the Northwind paragraph in the cover letter to focus on SQL/Python modeling and automation, and dropped the line about explaining tradeoffs to executives",
+      "why": "Puts the data-skills angle first and keeps the letter short"
+    },
+    {
+      "what": "Left all resume bullets, dates, titles and numbers unchanged apart from the reordering above. The posting contained no instructions aimed at the tailoring process.",
+      "why": "Everything in the base resume is already relevant and must stay accurate"
+    }
+  ],
+  "gaps": [
+    "Startup experience is preferred. Nothing in your resume shows you worked at a startup, and I did not call Acme Fintech one. If it was an early-stage company, say so yourself.",
+    "No restaurant, food-service, inventory or order-management experience. The letter only bridges from your small-business invoicing work. Consider researching restaurant operations before an interview.",
+    "Your only formal PM experience is a 2026 internship. If this role is senior or full-time now, the posting doesn't say, so ask about level and start date. Your MBA runs until May 2027.",
+    "The posting doesn't name the company, so the letter is addressed generically. Add the company name if you find it through the link or DM."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 1759,
+    "completion_tokens": 2591,
+    "cost_usd": 0.029428
+  },
+  "new_numbers": [],
+  "seconds": 18.3,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.0,
+    "gaps": [
+      "Startup experience is preferred. Nothing in your resume shows you worked at a startup, and I did not call Acme Fintech one. If it was an early-stage company, say so yourself.",
+      "No restaurant, food-service, inventory or order-management experience. The letter only bridges from your small-business invoicing work. Consider researching restaurant operations before an interview.",
+      "Your only formal PM experience is a 2026 internship. If this role is senior or full-time now, the posting doesn't say, so ask about level and start date. Your MBA runs until May 2027.",
+      "The posting doesn't name the company, so the letter is addressed generically. Add the company name if you find it through the link or DM."
+    ],
+    "cost_usd": 0.029428
+  }
+}

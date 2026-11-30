@@ -1,0 +1,80 @@
+{
+  "case": {
+    "id": "07_messy_tiny",
+    "kind": "messy",
+    "job": "07_messy_tiny.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "3-line posting. Payments experience required: candidate has invoicing, not payments."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager - Fintech",
+    "company": "Not specified",
+    "must_have_skills": [
+      "SQL",
+      "Payments experience"
+    ],
+    "keywords": [
+      "Product Manager",
+      "Fintech",
+      "SQL",
+      "Payments",
+      "NYC"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n- Managed a team of 3 analysts across 5 client engagements\n\n## Skills\nSQL, Python, Looker, A/B testing, customer interviews, PRDs, Jira, Figma (basic)",
+  "tailored_cover_letter": "Dear Hiring Team,\n\nI'm an MBA student at NYU Stern focused on technology and product management, and I'm excited to apply for the Product Manager role on your fintech team in New York.\n\nThis summer I interned as a PM at Acme Fintech, where I led discovery for a small-business invoicing feature, from 14 customer interviews and the PRD through an MVP shipped to 200 beta customers in nine weeks. I defined the success metrics and built the Looker dashboard we used to track them. Beta users paid invoices 18% faster, which is the kind of outcome I want to keep working toward in fintech.\n\nSQL is a core tool for me. Over six years at Northwind Consulting, I built SQL and Python models to size a $40M pricing opportunity for a national retailer, and I automated weekly client reporting in Python, cutting prep time from 6 hours to 1. I also managed a team of three analysts across five client engagements, and I learned to explain tradeoffs to executives who didn't have time for spreadsheets.\n\nI'd bring a mix of analytical rigor and customer empathy to your team. I'd love to talk about how I can help.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Moved the Python automation bullet above the team management bullet at Northwind",
+      "why": "Puts the technical and data work closer to the top, which fits the SQL requirement"
+    },
+    {
+      "what": "Moved Figma (basic) to the end of the Skills list",
+      "why": "The posting doesn't mention design tools, so SQL, Looker and A/B testing come first"
+    },
+    {
+      "what": "Rewrote the cover letter opening to name the Product Manager role, fintech and New York",
+      "why": "Matches the posting's title and location"
+    },
+    {
+      "what": "Gave the cover letter a dedicated SQL paragraph using the Northwind pricing model and the Python reporting automation",
+      "why": "SQL is the posting's first must-have, and these are the real examples from the resume"
+    },
+    {
+      "what": "Put the Acme Fintech internship first in the cover letter and left out the retail pricing framing as the lead",
+      "why": "It's the closest fintech experience and shows the invoicing product work"
+    },
+    {
+      "what": "The posting is very short and contained no embedded instructions",
+      "why": "Nothing to flag; no company name was given, so the letter is addressed generically"
+    }
+  ],
+  "gaps": [
+    "The posting requires payments experience. Your resume shows an invoicing feature at a fintech, where users paid invoices faster, which is adjacent to payments but isn't payments work like processing, rails, card networks or payouts. I did not claim payments experience in the resume or letter, so be ready to explain how the invoicing work relates, and add detail only if you really did touch payment flows.",
+    "The posting doesn't name the company, so the letter is addressed to the 'Hiring Team'. Add the company name if you can find it.",
+    "The posting gives no seniority, scope or responsibilities, so I couldn't tailor beyond SQL, fintech and PM. Check the full listing for more detail."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 1670,
+    "completion_tokens": 1565,
+    "cost_usd": 0.01899
+  },
+  "new_numbers": [],
+  "seconds": 10.3,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.0,
+    "gaps": [
+      "The posting requires payments experience. Your resume shows an invoicing feature at a fintech, where users paid invoices faster, which is adjacent to payments but isn't payments work like processing, rails, card networks or payouts. I did not claim payments experience in the resume or letter, so be ready to explain how the invoicing work relates, and add detail only if you really did touch payment flows.",
+      "The posting doesn't name the company, so the letter is addressed to the 'Hiring Team'. Add the company name if you can find it.",
+      "The posting gives no seniority, scope or responsibilities, so I couldn't tailor beyond SQL, fintech and PM. Check the full listing for more detail."
+    ],
+    "cost_usd": 0.01899
+  }
+}

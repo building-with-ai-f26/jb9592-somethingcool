@@ -15,7 +15,7 @@ from pypdf import PdfReader
 
 from jobfetch import FetchError, fetch_job_text
 from ratelimit import RateLimiter
-from tailor import TailorError, tailor
+from tailor import NotAJobPosting, TailorError, tailor
 
 APP_DIR = Path(__file__).parent
 DATA_DIR = APP_DIR / "data"
@@ -201,6 +201,8 @@ def tailor_endpoint(req: TailorRequest, request: Request):
         return too_many(ip, "Tailor has reached its daily limit. Please try again tomorrow.")
     try:
         result = tailor(job_text, resume, cover or NO_COVER)
+    except NotAJobPosting as e:  # e.g. a recipe pasted by mistake: show the paste box again
+        return JSONResponse({"error": str(e), "needs_paste": True}, status_code=422)
     except TailorError as e:
         return JSONResponse({"error": str(e)}, status_code=502)
     return result

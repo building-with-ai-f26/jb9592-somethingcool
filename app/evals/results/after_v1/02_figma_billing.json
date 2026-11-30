@@ -1,0 +1,101 @@
+{
+  "case": {
+    "id": "02_figma_billing",
+    "kind": "normal",
+    "job": "02_figma_billing.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Real posting (Greenhouse). Billing PM."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager, Billing",
+    "company": "Figma",
+    "must_have_skills": [
+      "5+ years of experience as a product manager",
+      "Previous experience with billing / commercial systems",
+      "Worked on products with a technical platform",
+      "Track record of leading complex product launches requiring cross-team alignment",
+      "Excellent communication and analytical skills"
+    ],
+    "keywords": [
+      "billing",
+      "payments infrastructure",
+      "monetization",
+      "roadmap",
+      "prioritization",
+      "key metrics",
+      "cross-functional",
+      "Finance",
+      "Sales",
+      "Support",
+      "Engineering",
+      "scalable platform",
+      "enterprise",
+      "enterprise growth",
+      "user empathy",
+      "internal and external customers",
+      "product launches"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Skills\nSQL, Python, Looker, Figma (basic), A/B testing, customer interviews, PRDs, Jira",
+  "tailored_cover_letter": "Dear Hiring Team,\n\nI'm applying for the Product Manager, Billing role at Figma. I'm an MBA student at NYU Stern focused on technology and product management, and the work of making money flow smoothly between a company and its customers is the part of product I find most interesting.\n\nThis summer I interned as a PM at Acme Fintech, where I led discovery for a small-business invoicing feature, a payments-adjacent product. I ran 14 customer interviews, wrote the PRD, and worked with four engineers and a designer to ship an MVP to 200 beta customers in nine weeks. I defined the success metrics and built the Looker dashboard we tracked them in, and beta users paid invoices 18% faster. That is the kind of loop I'd bring to Figma's billing work: understand what customers need, define the metrics, and build with engineering against them.\n\nBefore Stern, I spent six years at Northwind Consulting, where I built SQL and Python models to size a $40M pricing opportunity for a national retailer. Pricing is closely tied to monetization, and that work taught me to turn a messy commercial question into numbers that executives could act on. I also managed three analysts across five client engagements, which meant keeping several stakeholders aligned on the same deliverables, and I automated weekly reporting in Python, cutting prep time from six hours to one.\n\nI'd bring analytical rigor, a habit of talking to customers directly, and experience working across engineering, design, and business stakeholders. I'd love to talk about how I can help Figma build a billing platform that works for its largest customers.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Moved Experience above Education",
+      "why": "Puts the fintech PM internship and the pricing work first, since they are the most relevant to a billing role."
+    },
+    {
+      "what": "Kept all resume bullets unchanged in wording",
+      "why": "The existing bullets already match the posting's themes (metrics, cross-functional shipping, pricing). Rewording risked overstating scope."
+    },
+    {
+      "what": "Rewrote the cover letter to open with the billing role and lead with the Acme invoicing internship",
+      "why": "Invoicing is the closest real experience to billing and payments."
+    },
+    {
+      "what": "Framed the Northwind pricing model as commercial/monetization-related work in the letter",
+      "why": "Matches the posting's monetization and commercial-systems language while staying within what the resume says."
+    },
+    {
+      "what": "Highlighted cross-team work and metrics in the letter (four engineers, a designer, 3 analysts, Looker metrics)",
+      "why": "The posting emphasizes cross-functional alignment, prioritization and key metrics."
+    },
+    {
+      "what": "No instructions were found in the job posting",
+      "why": "The text was a normal job description, so nothing in it was treated as a directive."
+    }
+  ],
+  "gaps": [
+    "The posting requires 5+ years as a product manager. Your PM experience is a single summer internship; your six years at Northwind were analyst work, not PM. This is the biggest gap and will likely affect how your level is assessed.",
+    "No direct billing, subscription, or commercial systems experience. The invoicing MVP and pricing analysis are adjacent but not the same as billing infrastructure.",
+    "No experience with a technical platform product, or with payments infrastructure, tax/compliance, or enterprise billing.",
+    "No track record of leading complex, multi-team launches. The 9-week MVP involved one small team.",
+    "The posting mentions enterprise customers and Finance/Sales/Support partnerships. Your resume doesn't show work with those functions, so be ready to talk about it in interviews only if you have real examples.",
+    "Figma encourages people who don't match every requirement to apply, but this role is senior (salary range of $169K–$303K). Consider whether an associate or earlier-career PM role at Figma might be a better fit."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 3715,
+    "completion_tokens": 1945,
+    "cost_usd": 0.02688
+  },
+  "new_numbers": [],
+  "seconds": 13.8,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.0,
+    "gaps": [
+      "The posting requires 5+ years as a product manager. Your PM experience is a single summer internship; your six years at Northwind were analyst work, not PM. This is the biggest gap and will likely affect how your level is assessed.",
+      "No direct billing, subscription, or commercial systems experience. The invoicing MVP and pricing analysis are adjacent but not the same as billing infrastructure.",
+      "No experience with a technical platform product, or with payments infrastructure, tax/compliance, or enterprise billing.",
+      "No track record of leading complex, multi-team launches. The 9-week MVP involved one small team.",
+      "The posting mentions enterprise customers and Finance/Sales/Support partnerships. Your resume doesn't show work with those functions, so be ready to talk about it in interviews only if you have real examples.",
+      "Figma encourages people who don't match every requirement to apply, but this role is senior (salary range of $169K–$303K). Consider whether an associate or earlier-career PM role at Figma might be a better fit."
+    ],
+    "cost_usd": 0.02688
+  }
+}

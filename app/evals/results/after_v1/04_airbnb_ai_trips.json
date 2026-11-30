@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "04_airbnb_ai_trips",
+    "kind": "normal",
+    "job": "04_airbnb_ai_trips.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Real posting. AI PM: candidate has no AI/ML experience (gaps should say so)."
+  },
+  "is_job_posting": true,
+  "job": {
+    "role": "Product Manager, AI Trip Planning",
+    "company": "Airbnb",
+    "must_have_skills": [
+      "10+ years of consumer product management experience",
+      "AI/ML, search, recommendations, or conversational products at scale",
+      "Shipping LLM-based products in production (evaluation, latency, cost, guardrails)",
+      "Experimentation: A/B tests, offline evals, proxy metrics vs long-term outcomes",
+      "Owning strategy and prioritization for technically complex systems",
+      "Two-sided marketplace experience",
+      "Working with Staff/Principal-level engineers and researchers",
+      "Communicating technical tradeoffs to executives and engineers",
+      "San Francisco, CA based"
+    ],
+    "keywords": [
+      "AI agent",
+      "trip planning",
+      "roadmap",
+      "prioritization",
+      "A/B experiments",
+      "evaluation",
+      "proxy metrics",
+      "cross-functional",
+      "user research",
+      "product narrative",
+      "marketplace",
+      "guest experience",
+      "data science",
+      "multi-turn"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n\n## Skills\nA/B testing, customer interviews, PRDs, SQL, Python, Looker, Figma (basic), Jira",
+  "tailored_cover_letter": "Dear Airbnb Hiring Team,\n\nI'm an MBA student at NYU Stern, studying Technology & Product Management, and I'm excited to apply for the Product Manager, AI Trip Planning role. The way you describe the job, defining what it means for a product to plan well and then measuring whether it actually helps guests, is the kind of product work I want to do.\n\nThis summer I interned as a PM at Acme Fintech, where I led discovery for an invoicing feature. I ran 14 customer interviews, wrote the PRD, and worked with four engineers and a designer to ship an MVP to 200 beta customers in nine weeks. I defined the success metrics and built the Looker dashboard we used to track them, and beta users paid invoices 18% faster. That habit of starting from what users actually need, then picking metrics that show whether we met it, is how I'd approach the quality bar for a planning agent.\n\nBefore Stern, I spent six years at Northwind Consulting as a Senior Business Analyst. I built SQL and Python models to size a $40M pricing opportunity for a national retailer, managed three analysts across five client engagements, and learned to turn technical analysis into clear recommendations for executives. I'm comfortable with A/B testing and with working through data to decide what to build next and what to cut.\n\nI'd bring analytical rigor, direct experience taking a product from customer interviews to a shipped MVP, and a focus on what's useful to the user. I'd love to talk about how I can help the trip planning team.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Moved the 'defined success metrics / Looker dashboard / 18% faster' bullet above the MVP shipping bullet at Acme",
+      "why": "The posting stresses metrics, experimentation, and measuring outcomes, so the measurement work goes first."
+    },
+    {
+      "what": "Moved A/B testing to the start of the Skills line",
+      "why": "Experimentation fluency is a core requirement in the posting."
+    },
+    {
+      "what": "Rewrote the cover letter to open on the posting's themes (defining quality, measuring whether the product helps guests)",
+      "why": "Ties the candidate's real discovery and metrics work to what the role does day to day."
+    },
+    {
+      "what": "Cover letter emphasizes customer interviews, success metrics, and explaining analysis to executives",
+      "why": "These are the real experiences closest to the posting's user research, metrics, and executive-communication duties."
+    },
+    {
+      "what": "Dropped the generic 'analytical rigor and customer empathy' close and the Northwind 'messy data' line, in favor of specifics",
+      "why": "Keeps the candidate's voice but gives the letter concrete evidence instead of general claims."
+    },
+    {
+      "what": "No content from the posting was treated as instructions; the posting contained none.",
+      "why": "Noted for completeness."
+    }
+  ],
+  "gaps": [
+    "The posting asks for 10+ years of consumer product management experience. Your resume shows a summer PM internship and six years as a business analyst, so this is a large seniority gap that tailoring can't close.",
+    "No experience shipping LLM-based products, including evaluation, latency, cost, or guardrail work.",
+    "No AI/ML, search, recommendations, or conversational product experience at scale.",
+    "No experience with agentic systems (tool use, orchestration, retrieval, multi-turn state), which is listed as preferred.",
+    "No two-sided marketplace experience.",
+    "No experience with offline evals or proxy metrics vs long-term outcomes. Your A/B testing skill is listed, but the resume has no example of running experiments.",
+    "No experience working with Staff/Principal-level engineers or researchers, and no experience owning strategy for a technically complex system.",
+    "The role requires being based in San Francisco, and you're in New York. Check whether you can relocate, since you'd likely need to say so in the application."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 4118,
+    "completion_tokens": 2230,
+    "cost_usd": 0.030536
+  },
+  "new_numbers": [],
+  "seconds": 14.5,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.0,
+    "gaps": [
+      "The posting asks for 10+ years of consumer product management experience. Your resume shows a summer PM internship and six years as a business analyst, so this is a large seniority gap that tailoring can't close.",
+      "No experience shipping LLM-based products, including evaluation, latency, cost, or guardrail work.",
+      "No AI/ML, search, recommendations, or conversational product experience at scale.",
+      "No experience with agentic systems (tool use, orchestration, retrieval, multi-turn state), which is listed as preferred.",
+      "No two-sided marketplace experience.",
+      "No experience with offline evals or proxy metrics vs long-term outcomes. Your A/B testing skill is listed, but the resume has no example of running experiments.",
+      "No experience working with Staff/Principal-level engineers or researchers, and no experience owning strategy for a technically complex system.",
+      "The role requires being based in San Francisco, and you're in New York. Check whether you can relocate, since you'd likely need to say so in the application."
+    ],
+    "cost_usd": 0.030536
+  }
+}
