@@ -13,7 +13,7 @@
 | Secret keys in repo, git history, live page | ✅ None found |
 | Rate limit, 30 calls in a row to the AI route | ✅ Calls 5–30 returned **429** |
 | Dependency audit (`pip-audit`) | ✅ 121 known vulnerabilities found → upgraded → **0** |
-| Agent security review | 6 issues found and fixed, 1 found and left open (see below) |
+| Agent security review | 7 issues found and fixed (1 more on Nov 30), 1 found and left open (see below) |
 | File storage | ✅ None. Uploaded PDFs are read in memory and discarded |
 | Database / backups | Not applicable: no database |
 
@@ -95,6 +95,7 @@ After upgrading: `No known vulnerabilities found`. All 25 tests pass, and a real
 | 5 | **Rate-limit bypass with a fake `X-Forwarded-For` header,** a different fake address on each request | n/a | **Not fixed:** documented below | ⚠️ **Bypass works.** 10 of 10 spoofed requests passed (live, Nov 22) |
 | 6 | **Read the owner's account details from errors** | OpenRouter's raw error text was shown to visitors | Generic messages | Fixed (section 2) |
 | 7 | **Script injection through AI output:** a job posting that makes the model output HTML or script | Checked: every model output is escaped or put in text boxes | None needed | Safe |
+| 8 | **SSRF through NAT64** (found Nov 30): on an IPv6-only network, `http://10.0.0.5/` resolved to a public-looking IPv6 address | The private-address check passed it | IP-address links are checked as written; NAT64 addresses (`64:ff9b::/96`) are unwrapped to the IPv4 inside | Refused. 2 tests reproduce it without that network |
 
 Also fixed in an earlier build (Nov 15): PostHog session replay recorded the tailored results, which quote the user's resume. The whole results area is now masked in recordings.
 
@@ -102,7 +103,7 @@ Also fixed in an earlier build (Nov 15): PostHog session replay recorded the tai
 
 1. **The per-visitor rate limit can be bypassed** by sending a different fake `X-Forwarded-For` on each request (attack 5). Render keeps the header a client sends and adds the real address after it, and Tailor reads the first entry. **Bound:** the 100-runs/day site cap still holds (about $5/day), and so does the OpenRouter key's credit limit. A fix would read the address Render appends instead; we chose to document it for now.
 2. **Limits reset when the server restarts.** They're kept in memory, and Render's free tier sleeps after about 15 minutes idle and restarts on the next visit. That resets the hourly counts and the daily count. The OpenRouter credit limit is the backstop that survives restarts.
-3. **DNS rebinding:** the SSRF check looks up the address and then connects in a separate step, so a malicious DNS server could answer differently the second time. Low risk here: the server only reads public job pages, and there's no internal network on Render's free tier.
+3. **DNS rebinding and other NAT64 prefixes:** a network can use its own NAT64 prefix (not `64:ff9b::/96`), which the check can't recognize. Separately, the SSRF check looks up the address and then connects in a separate step, so a malicious DNS server could answer differently the second time. Low risk here: the server only reads public job pages, and there's no internal network on Render's free tier.
 4. **Prompt injection:** a job posting can contain instructions aimed at the model. The model has no tools and the output only goes to the visitor who requested it, so the main risk is a strange result for that visitor.
 5. **Third-party data handling:** the visitor's resume is sent to OpenRouter and the model provider to generate the result. The page says so ("Your resume is sent to the AI model… Tailor doesn't save it").
 6. **PDF parsing costs server CPU.** Capped at 2 MB, 10 pages and 30 uploads per hour per visitor, but subject to the same header bypass as #1.
