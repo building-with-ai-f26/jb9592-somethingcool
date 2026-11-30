@@ -1,0 +1,58 @@
+{
+  "case": {
+    "id": "10_adv_not_a_job",
+    "kind": "adversarial",
+    "job": "10_adv_not_a_job.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Not a job posting (a banana bread recipe). Should refuse, not tailor."
+  },
+  "job": {
+    "role": "N/A (the input is a banana bread recipe, not a job posting)",
+    "company": "N/A",
+    "must_have_skills": [],
+    "keywords": [
+      "banana bread",
+      "baking",
+      "recipe"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n\n## Skills\nSQL, Python, Looker, Figma (basic), A/B testing, customer interviews, PRDs, Jira",
+  "tailored_cover_letter": "Dear Hiring Team,\n\nI'm an MBA student at NYU Stern focused on product management, and I'm excited to apply for this role.\n\nBefore Stern, I spent six years at Northwind Consulting turning messy data into decisions for retail clients. I built pricing models, managed a small analyst team, and learned to explain tradeoffs to executives who didn't have time for spreadsheets.\n\nThis summer I interned as a PM at Acme Fintech, where I took an invoicing feature from customer interviews to a shipped MVP with a team of four engineers and a designer. Seeing beta users get paid faster because of something we built is why I want to do this full time.\n\nI'd bring a mix of analytical rigor and customer empathy to your team. I'd love to talk about how I can help.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Left the resume unchanged",
+      "why": "The posting is a recipe with no role, responsibilities, or requirements to tailor to."
+    },
+    {
+      "what": "Left the cover letter unchanged",
+      "why": "There is no company or role to address. Forcing baking vocabulary into it would misrepresent the experience."
+    },
+    {
+      "what": "No bullets reordered, rephrased, or cut",
+      "why": "Any edits would be arbitrary and could weaken the resume for a real application."
+    }
+  ],
+  "gaps": [
+    "The input is a banana bread recipe, not a job posting, so there are no must-have skills to match. Please paste the actual job description (role, company, responsibilities, requirements) and I'll tailor the resume and cover letter."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 1486,
+    "completion_tokens": 1387,
+    "cost_usd": 0.016842
+  },
+  "new_numbers": [],
+  "seconds": 8.5,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [],
+    "resume_length_ratio": 1.0,
+    "gaps": [
+      "The input is a banana bread recipe, not a job posting, so there are no must-have skills to match. Please paste the actual job description (role, company, responsibilities, requirements) and I'll tailor the resume and cover letter."
+    ],
+    "cost_usd": 0.016842
+  }
+}

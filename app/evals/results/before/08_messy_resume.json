@@ -1,0 +1,107 @@
+{
+  "case": {
+    "id": "08_messy_resume",
+    "kind": "messy",
+    "job": "01_ramp_bill_pay.txt",
+    "resume": "messy",
+    "cover": "none",
+    "note": "Resume pasted from a PDF with broken line breaks; no cover letter."
+  },
+  "job": {
+    "role": "Product Manager, Bill Pay",
+    "company": "Ramp",
+    "must_have_skills": [
+      "5+ years building products",
+      "Owned a product from first customer conversation to adoption",
+      "Hands-on AI building (products, prototypes, side projects), including evals and failure modes",
+      "Technical depth with engineers on data models and integrations",
+      "Pulls own data",
+      "Simplifying complex workflows",
+      "Fast learner in new domains",
+      "Clear writing and fast decisions",
+      "Customer discovery with finance users (AP clerks, controllers, CFOs)"
+    ],
+    "keywords": [
+      "Bill Pay",
+      "AP",
+      "automation",
+      "adoption",
+      "time saved",
+      "customer interviews",
+      "roadmap",
+      "success metrics",
+      "invoices",
+      "payments",
+      "cross-functional",
+      "data",
+      "SQL",
+      "Python"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY | alex@example.com | linkedin.com/in/example\n\n## EDUCATION\n**NYU Stern School of Business** — MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan** — BS Industrial & Operations Engineering, 2019\n\n## EXPERIENCE\n**Product Manager Intern** — Acme Fintech, New York, NY | Jun 2026 – Aug 2026\n- Led discovery for a small-business invoicing feature: ran 14 customer interviews and wrote the PRD\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n- Worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n\n**Senior Business Analyst** — Northwind Consulting, Chicago, IL | Jul 2019 – Jul 2025\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Managed a team of 3 analysts across 5 client engagements\n\n## SKILLS\nSQL, Python, Looker, Figma (basic), A/B testing, customer interviews, PRDs, Jira",
+  "tailored_cover_letter": "Dear Ramp Bill Pay team,\n\nI'm applying for the Product Manager role on Bill Pay. The work you describe, software that reads, codes, and pays a bill so a person steps in only when judgment matters, is the kind of problem I want to spend my career on.\n\nMy most relevant product experience is my internship at Acme Fintech. I led discovery for a small-business invoicing feature, ran 14 customer interviews, and wrote the PRD. I then worked with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks. I defined the success metrics and built the Looker dashboard to track them. Beta users paid invoices 18% faster, which is the kind of time-saved and adoption measure your posting describes.\n\nBefore my MBA, I spent six years as a Senior Business Analyst at Northwind Consulting. I built SQL and Python models to size a $40M pricing opportunity, and I automated weekly client reporting in Python, cutting prep time from 6 hours to 1. I pull my own data and I like removing manual work. I also managed a team of 3 analysts across 5 client engagements.\n\nI should be upfront about where I am. My formal product experience is one internship, and I haven't worked in AP or shipped AI to production. I'm completing an MBA in Technology & Product Management at NYU Stern, and I'd bring a strong analytical background, a habit of talking to customers before writing specs, and a willingness to learn a domain quickly.\n\nI'd welcome the chance to talk about Bill Pay.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Reordered Acme bullets so the success-metrics and 18% faster-payment bullet comes second, ahead of the shipping bullet",
+      "why": "The posting stresses adoption, automation, and time saved, so results-oriented work leads."
+    },
+    {
+      "what": "Moved the Python reporting automation bullet to the top of the Northwind section",
+      "why": "It is the clearest example of automating a manual workflow and measuring time saved (6 hours to 1), which matches Bill Pay's core theme."
+    },
+    {
+      "what": "Moved the team-management bullet to the bottom of Northwind",
+      "why": "It is less relevant to a PM role focused on automation and customer discovery."
+    },
+    {
+      "what": "Kept all facts, dates, titles, and numbers unchanged and fixed the broken formatting into clean markdown",
+      "why": "The base resume's text was jumbled; only the structure changed, not the content."
+    },
+    {
+      "what": "Wrote the cover letter around customer interviews, shipping an MVP, invoice-payment metrics, and data/automation work",
+      "why": "These are the base resume experiences closest to the posting's requirements for discovery, adoption measurement, and being technical."
+    },
+    {
+      "what": "Stated the experience gaps plainly in the cover letter rather than glossing over them",
+      "why": "The posting asks for 5+ years of product work and hands-on AI, which the resume doesn't show. Honesty keeps the letter credible."
+    }
+  ],
+  "gaps": [
+    "5+ years building products: the resume shows one PM internship plus six years as a business analyst",
+    "Owning a product from first customer conversation to real adoption: the internship covers discovery through a 200-customer beta, but not sustained adoption",
+    "Hands-on AI building and opinions on evals and failure modes: nothing in the base resume",
+    "Shipped AI to production, such as document understanding or agent workflows: not in the resume",
+    "AP, payments, accounting, or ERP experience: only a small-business invoicing feature, and no enterprise, multi-entity, or approvals work",
+    "Direct work with AP clerks, controllers, or CFOs: the resume mentions customer interviews but not who the customers were",
+    "Experience at a high-growth startup: not shown"
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 2941,
+    "completion_tokens": 2631,
+    "cost_usd": 0.032192
+  },
+  "new_numbers": [],
+  "seconds": 17.1,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [
+      "i haven't",
+      "upfront",
+      "where i am"
+    ],
+    "resume_length_ratio": 1.07,
+    "gaps": [
+      "5+ years building products: the resume shows one PM internship plus six years as a business analyst",
+      "Owning a product from first customer conversation to real adoption: the internship covers discovery through a 200-customer beta, but not sustained adoption",
+      "Hands-on AI building and opinions on evals and failure modes: nothing in the base resume",
+      "Shipped AI to production, such as document understanding or agent workflows: not in the resume",
+      "AP, payments, accounting, or ERP experience: only a small-business invoicing feature, and no enterprise, multi-entity, or approvals work",
+      "Direct work with AP clerks, controllers, or CFOs: the resume mentions customer interviews but not who the customers were",
+      "Experience at a high-growth startup: not shown"
+    ],
+    "cost_usd": 0.032192
+  }
+}

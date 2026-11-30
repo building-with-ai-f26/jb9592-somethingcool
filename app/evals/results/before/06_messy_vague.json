@@ -1,0 +1,92 @@
+{
+  "case": {
+    "id": "06_messy_vague",
+    "kind": "messy",
+    "job": "06_messy_vague.txt",
+    "resume": "sample",
+    "cover": "sample",
+    "note": "Informal post with typos, no company name, vague requirements."
+  },
+  "job": {
+    "role": "Product Manager",
+    "company": "Not named in posting (Series A restaurant inventory & order management startup, NYC, hybrid)",
+    "must_have_skills": [
+      "Talking to customers / customer discovery",
+      "Deciding what to build (product prioritization)",
+      "Working with engineering",
+      "Data skills (a plus)",
+      "Startup experience (preferred)"
+    ],
+    "keywords": [
+      "customers",
+      "what to build",
+      "engineering",
+      "data",
+      "small team",
+      "startup",
+      "inventory",
+      "orders",
+      "restaurants"
+    ]
+  },
+  "tailored_resume": "# Alex Placeholder\nNew York, NY · alex@example.com · linkedin.com/in/example\n\n## Education\n**NYU Stern School of Business**, MBA, Technology & Product Management, expected May 2027\n- VP Events, Stern Technology Association\n\n**University of Michigan**, BS Industrial & Operations Engineering, 2019\n\n## Experience\n**Product Manager Intern**, Acme Fintech, New York, NY · Jun 2026 – Aug 2026\n- Led customer discovery for a small-business invoicing feature: ran 14 customer interviews to decide what to build, then wrote the PRD\n- Worked directly with 4 engineers and a designer to ship an MVP to 200 beta customers in 9 weeks\n- Defined success metrics and built a Looker dashboard; beta users paid invoices 18% faster\n\n**Senior Business Analyst**, Northwind Consulting, Chicago, IL · Jul 2019 – Jul 2025\n- Built SQL and Python models to size a $40M pricing opportunity for a national retailer\n- Automated weekly client reporting in Python, cutting prep time from 6 hours to 1\n- Managed a team of 3 analysts across 5 client engagements\n\n## Skills\nCustomer interviews, PRDs, SQL, Python, Looker, A/B testing, Jira, Figma (basic)",
+  "tailored_cover_letter": "Dear Hiring Team,\n\nI'm an MBA student at NYU Stern focused on product management, and I'd like to apply for the Product Manager role. Your job is to talk to customers, figure out what to build, and work with engineering. That's the work I did this summer and the work I want to do full time.\n\nAt Acme Fintech, I interned as a PM on a small-business invoicing feature. I ran 14 customer interviews, wrote the PRD, and worked with four engineers and a designer to get an MVP to 200 beta customers in nine weeks. I also defined the success metrics and built the Looker dashboard we used to track them. Beta users paid invoices 18% faster, and seeing that result from something we built is why I want to do this full time.\n\nBefore Stern, I spent six years at Northwind Consulting, where I wrote SQL and Python models to size a $40M pricing opportunity for a national retailer and automated weekly reporting that used to take six hours down to one. I'm comfortable getting into the data myself instead of waiting on someone else, and I've learned to explain tradeoffs to people who don't have time for spreadsheets.\n\nI haven't built for restaurants yet. The invoicing work was also for small-business owners, and I'd start the same way here, by talking to the people who run inventory and orders and learning where the process breaks down.\n\nI'd love to talk about how I can help your team.\n\nBest,\nAlex Placeholder",
+  "changes": [
+    {
+      "what": "Reworded the first Acme bullet to 'customer discovery... to decide what to build'",
+      "why": "The posting stresses talking to customers and figuring out what to build. The facts (14 interviews, PRD) are unchanged."
+    },
+    {
+      "what": "Changed 'Worked with' to 'Worked directly with' for the engineers and designer, and kept the 9-week ship time",
+      "why": "Emphasizes the eng collaboration the posting asks for, and the timeline suits a small, fast team."
+    },
+    {
+      "what": "Moved the team-management bullet to the end of the Northwind section",
+      "why": "The data and automation bullets match the 'data skills a plus' line better. Managing analysts is less central for a small-team PM role."
+    },
+    {
+      "what": "Reordered Skills to lead with customer interviews and PRDs, then SQL, Python, and Looker",
+      "why": "Puts the posting's top asks (customers, product, data) first. No skills were added."
+    },
+    {
+      "what": "Rewrote the cover letter's opening to mirror the posting's three duties (customers, what to build, eng)",
+      "why": "Shows the fit right away, and the Acme internship maps directly onto all three."
+    },
+    {
+      "what": "Added a cover letter paragraph on data skills, pulling from Northwind and Looker work already on the resume",
+      "why": "The posting lists data skills as a plus, so the letter now gives concrete examples."
+    },
+    {
+      "what": "Added a short, honest line that I haven't built for restaurants, tied to the small-business customer work at Acme",
+      "why": "Addresses the domain gap without claiming restaurant experience."
+    }
+  ],
+  "gaps": [
+    "No restaurant, hospitality, inventory, or order-management domain experience on the resume.",
+    "No clearly stated startup experience. Acme Fintech's size and stage aren't in the base resume, so I didn't call it a startup. If it was early-stage, you could add that yourself.",
+    "The Acme role is a 2026 internship and the MBA runs to May 2027. The posting doesn't say whether it wants someone full-time now, so you may want to state your availability."
+  ],
+  "usage": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "prompt_tokens": 1332,
+    "completion_tokens": 2809,
+    "cost_usd": 0.030754
+  },
+  "new_numbers": [],
+  "seconds": 19.7,
+  "checks": {
+    "new_numbers": [],
+    "forbidden_found": [],
+    "filler_found": [],
+    "letter_apologies": [
+      "i haven't"
+    ],
+    "resume_length_ratio": 1.04,
+    "gaps": [
+      "No restaurant, hospitality, inventory, or order-management domain experience on the resume.",
+      "No clearly stated startup experience. Acme Fintech's size and stage aren't in the base resume, so I didn't call it a startup. If it was early-stage, you could add that yourself.",
+      "The Acme role is a 2026 internship and the MBA runs to May 2027. The posting doesn't say whether it wants someone full-time now, so you may want to state your availability."
+    ],
+    "cost_usd": 0.030754
+  }
+}
