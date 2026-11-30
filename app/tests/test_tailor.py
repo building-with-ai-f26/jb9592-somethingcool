@@ -103,6 +103,17 @@ def test_fetch_refuses_private_and_non_web_urls(url):
         fetch_job_text(url)
 
 
+@pytest.mark.parametrize("url, resolves_to", [
+    ("http://10.0.0.5/admin", "2607:7700:0:e:0:2:a00:5"),  # NAT64 network (seen Nov 30): private IP comes back as public IPv6
+    ("http://jobs.example.com/", "64:ff9b::a9fe:a9fe"),     # well-known NAT64 prefix wrapping 169.254.169.254
+])
+def test_fetch_refuses_private_ip_disguised_as_ipv6(monkeypatch, url, resolves_to):
+    import jobfetch
+    monkeypatch.setattr(jobfetch, "_resolve", lambda host: {resolves_to})
+    with pytest.raises(FetchError, match="private"):
+        fetch_job_text(url)
+
+
 def test_fetch_refuses_redirect_into_private_network(monkeypatch):
     import httpx
     import jobfetch

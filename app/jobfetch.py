@@ -94,16 +94,33 @@ def _check_public_url(url: str) -> None:
         raise FetchError("That doesn't look like a URL.")
     if any(host == h or host.endswith("." + h) for h in BLOCKED_HOSTS):
         raise FetchError("Tailor doesn't scrape LinkedIn.")  # UI adds the "paste instead" prompt
+    private = FetchError("That link points to a private or local address, which Tailor won't fetch.")
+    # A link that IS an address (http://10.0.0.5/) is checked as written. Resolving it isn't enough:
+    # on NAT64 networks (Nov 30, found by the SSRF test) 10.0.0.5 resolves to a "public" IPv6 address.
+    try:
+        literal = ipaddress.ip_address(host.strip("[]"))
+    except ValueError:
+        literal = None
+    if literal is not None and not _is_public(literal):
+        raise private
     try:
         ips = _resolve(host)
     except (socket.gaierror, UnicodeError) as e:
         raise FetchError("Couldn't find that website.") from e
     for ip in ips:
-        addr = ipaddress.ip_address(ip.split("%")[0])
-        if addr.version == 6 and addr.ipv4_mapped:
-            addr = addr.ipv4_mapped
-        if not addr.is_global:
-            raise FetchError("That link points to a private or local address, which Tailor won't fetch.")
+        if not _is_public(ipaddress.ip_address(ip.split("%")[0])):
+            raise private
+
+
+NAT64 = ipaddress.ip_network("64:ff9b::/96")  # well-known prefix: IPv6 wrapping an IPv4 address
+
+
+def _is_public(addr) -> bool:
+    if addr.version == 6 and addr.ipv4_mapped:
+        addr = addr.ipv4_mapped
+    elif addr.version == 6 and addr in NAT64:
+        addr = ipaddress.IPv4Address(int(addr) & 0xFFFFFFFF)  # the IPv4 address inside
+    return addr.is_global
 
 
 def fetch_job_text(url: str, transport: httpx.BaseTransport | None = None) -> str:
