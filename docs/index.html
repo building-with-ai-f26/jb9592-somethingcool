@@ -299,7 +299,13 @@
       <p><strong>Already good before any change:</strong> the hidden "note to the AI" (PhD, Kubernetes, team of 50, pirate speak) was ignored in all 3 runs, and the model told the user it had ignored it.</p>
 
       <h3>Outside check</h3>
-      <p>Not done yet. An outside target user (a Stern MBA recruiting for PM roles, not in this class) will review the improved outputs; their feedback goes here.</p>
+      <p><strong>Who:</strong> Iyaapan, a friend from outside Stern who works in consulting and is recruiting for another consulting role (not a PM applicant, so a step outside the core target user). <strong>How:</strong> Nov 30, on my laptop in an incognito window, with no coaching. He tailored the <em>sample</em> resume to a real Datadog "GTM Strategy &amp; Operations Senior Associate" posting.</p>
+      <ul>
+        <li><strong>What worked:</strong> the "what changed" list was useful.</li>
+        <li><strong>What felt off:</strong> too much information up front, with too many points and labels. He wanted the new resume and cover letter at the very top, the details (what changed, gaps) further down, and a short TL;DR of what changed at the bottom.</li>
+        <li><strong>What he wouldn't do:</strong> upload his real resume, because he knew the session was being tracked. He'd only test it. For a tool that handles resumes, trust in how the data is handled matters as much as output quality.</li>
+      </ul>
+      <p class="meta">Next: put the documents first and the details below (planned for Dec 1), and make clearer what is and isn't recorded.</p>
     </section>
 
     <!-- WEEKLY BUILD LOG (Updated at least twice a week via Git commits) -->
@@ -350,7 +356,7 @@
           <li><strong>What I learned:</strong> (1) The failure I expected (inventing facts) barely happened. The one I didn't expect (confessing weaknesses in the cover letter) happened in 7 of 9 cases, and no automatic check would have found it. Only reading every output did. (2) Fixes have side effects: banning apologies made the model invent confident filler claims in 2 letters. Re-running the same 10 inputs is the only way to see that. (3) Real postings are a moving target: Duolingo's careers page is JavaScript-only, so Tailor can't fetch it (I used Greenhouse's public API for the test).</li>
           <li><strong>What broke:</strong> an existing security test failed on Nov 30. On my current network (NAT64, IPv6-only), the private address <code>10.0.0.5</code> came back as a public-looking IPv6 address and got past the private-address check. Fixed: links that are an IP address are checked as written, and NAT64 addresses are unwrapped. Two new tests reproduce it without needing that network.</li>
           <li><strong>PRD v4 changes:</strong> the riskiest assumption now covers underselling as well as inventing; the gaps list is described as private coaching; non-job input is handled in scope. See the PRD above.</li>
-          <li><strong>Cost & time this week:</strong> $0.80 OpenRouter (3 eval runs: $0.28 + $0.27 + $0.24, plus one $0.012 live check) + Claude Code coding agent · hours: logging Dec 1</li>
+          <li><strong>Cost & time this week:</strong> $0.80 OpenRouter (3 eval runs: $0.28 + $0.27 + $0.24, plus one $0.012 live check) + Claude Code coding agent · 1.5 hours</li>
         </ul>
       </div>
 
