@@ -93,19 +93,12 @@
   </div>
 
   <div id="results" class="hidden">
+    <!-- Documents first, details below (Build 4 outside test, Nov 30: "too much information up front"). -->
     <div class="card">
       <h2 id="job-title"></h2>
-      <div class="tags" id="keywords" style="margin-top:8px"></div>
-      <h3 style="font-size:15px;margin:16px 0 0">What changed and why</h3>
-      <ul id="changes"></ul>
-      <div id="gaps" class="warn hidden"></div>
+      <p class="meta" id="result-sub" style="margin:4px 0 0"></p>
       <div id="numbers" class="warn hidden"></div>
-      <p class="meta" id="usage" style="margin-top:12px"></p>
     </div>
-    <details class="card" open>
-      <summary><strong>Every word changed in your resume</strong> <span class="meta">(computed by code, not the AI: green = added, red = removed)</span></summary>
-      <div id="diff" class="diff"></div>
-    </details>
     <div class="grid">
       <div class="card">
         <div class="doc-head"><h2>Tailored resume</h2><button class="secondary" data-dl="resume">Download .md</button></div>
@@ -115,6 +108,24 @@
         <div class="doc-head"><h2>Tailored cover letter</h2><button class="secondary" data-dl="cover">Download .md</button></div>
         <textarea id="cover"></textarea>
       </div>
+    </div>
+    <details class="card">
+      <summary><strong id="changes-head">What changed and why</strong></summary>
+      <ul id="changes"></ul>
+      <div class="tags" id="keywords" style="margin-top:12px"></div>
+    </details>
+    <details class="card" id="gaps-box">
+      <summary><strong id="gaps-head">Gaps</strong> <span class="meta">(for you only, not in your letter)</span></summary>
+      <ul id="gaps"></ul>
+    </details>
+    <details class="card">
+      <summary><strong>Every word changed in your resume</strong> <span class="meta">(computed by code, not the AI: green = added, red = removed)</span></summary>
+      <div id="diff" class="diff"></div>
+    </details>
+    <div class="card">
+      <h2>TL;DR</h2>
+      <ul id="tldr"></ul>
+      <p class="meta" id="usage" style="margin-top:12px"></p>
     </div>
   </div>
 </div>
@@ -183,11 +194,16 @@ function render(d) {
   $("job-title").textContent = `${job.role || "Role"} · ${job.company || ""}`;
   $("keywords").innerHTML = [...(job.must_have_skills || []), ...(job.keywords || [])]
     .map(k => `<span>${esc(k)}</span>`).join("");
-  $("changes").innerHTML = (d.changes || [])
-    .map(c => `<li><strong>${esc(c.what)}</strong> ${esc(c.why)}</li>`).join("");
-  const gaps = d.gaps || [];
-  $("gaps").classList.toggle("hidden", !gaps.length);
-  $("gaps").innerHTML = `<strong>Gaps (not faked):</strong> ${gaps.map(esc).join("; ")}`;
+  const changes = d.changes || [], gaps = d.gaps || [];
+  $("result-sub").textContent = `Your tailored resume and cover letter are below. ${changes.length} changes and ${gaps.length} gaps are listed under them.`;
+  $("changes-head").textContent = `What changed and why (${changes.length})`;
+  $("changes").innerHTML = changes.map(c => `<li><strong>${esc(c.what)}</strong> ${esc(c.why)}</li>`).join("");
+  $("gaps-box").classList.toggle("hidden", !gaps.length);
+  $("gaps-head").textContent = `Gaps: what the posting asks for that your resume doesn't show (${gaps.length})`;
+  $("gaps").innerHTML = gaps.map(g => `<li>${esc(g)}</li>`).join("");
+  // TL;DR at the bottom: the first three change headlines, plus the gap count.
+  $("tldr").innerHTML = changes.slice(0, 3).map(c => `<li>${esc(c.what)}</li>`).join("")
+    + (gaps.length ? `<li>${gaps.length} gap${gaps.length > 1 ? "s" : ""} to know about before you apply (not mentioned in your letter).</li>` : "");
   const nums = d.new_numbers || [];
   $("numbers").classList.toggle("hidden", !nums.length);
   $("numbers").innerHTML = `<strong>Check these:</strong> numbers in the tailored resume that aren't in your base resume: ${nums.map(esc).join(", ")}`;
