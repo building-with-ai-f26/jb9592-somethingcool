@@ -15,8 +15,8 @@
         person_profiles: "identified_only",
         // Session replay: hide ALL results (resume, cover letter, diff, and the changes/gaps/
         // keyword lists, which quote the resume) plus the pasted job text. Inputs are masked by default.
-        // The application tracker (#tracker) is hidden too: it lists the jobs someone applied to.
-        session_recording: { maskTextSelector: "#results, #job-text, #tracker" },
+        // My applications and My resume are hidden too: they list someone's job search and resume.
+        session_recording: { maskTextSelector: "#results, #job-text, #page-applications, #page-resume" },
       });
     }
     // Safe to call even when PostHog is off. Never send resume or cover letter text.
@@ -57,7 +57,24 @@
     .diff .add { background:#dcfce7; color:#166534; }
     .diff .del { background:#fee2e2; color:#991b1b; text-decoration:line-through; }
     summary { cursor:pointer; }
+    .layout { display:flex; min-height:100vh; }
+    .sidenav { width:220px; flex:none; background:var(--card); border-right:1px solid var(--border); padding:24px 12px; position:sticky; top:0; height:100vh; }
+    .sidenav .brand { font-weight:700; font-size:20px; padding:0 10px 16px; letter-spacing:-0.02em; }
+    .sidenav a { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 10px; margin-bottom:2px; border-radius:8px; color:var(--text); text-decoration:none; font-weight:500; }
+    .sidenav a:hover { background:var(--bg); }
+    .sidenav a[aria-current=page] { background:var(--tag-bg); color:var(--tag-text); font-weight:600; }
+    .sidenav .count { font-size:12px; border:1px solid var(--border); border-radius:999px; padding:0 8px; background:var(--card); color:var(--muted); }
+    .navnote { padding:16px 10px 0; }
+    main.wrap { flex:1; min-width:0; }
+    @media (max-width:800px) {
+      .layout { flex-direction:column; }
+      .sidenav { width:auto; height:auto; z-index:5; display:flex; gap:4px; padding:8px 12px; border-right:none; border-bottom:1px solid var(--border); overflow-x:auto; }
+      .sidenav .brand, .navnote { display:none; }
+      .sidenav a { white-space:nowrap; margin:0; padding:8px 12px; font-size:15px; }
+    }
     .apps { list-style:none; padding:0; margin:10px 0 0; }
+    a { color:var(--accent); }
+    .apps li:first-child { border-top:none; }
     .apps li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:10px 0; border-top:1px solid var(--border); }
     .apps .what { flex:1 1 220px; min-width:0; overflow-wrap:anywhere; }
     .apps a { color:var(--accent); font-weight:600; }
@@ -66,22 +83,18 @@
   </style>
 </head>
 <body>
-<div class="wrap">
+<div class="layout">
+<nav class="sidenav" aria-label="Sections">
+  <div class="brand">Tailor</div>
+  <a href="#tailor" data-page="tailor">Tailor</a>
+  <a href="#applications" data-page="applications">Applications <span class="count" id="nav-count">0</span></a>
+  <a href="#resume" data-page="resume">My resume</a>
+</nav>
+<main class="wrap">
+<section class="page" id="page-tailor">
   <h1>Tailor</h1>
   <p class="sub">Paste a job posting URL. Get your own resume and cover letter tailored to it. Nothing invented.</p>
 
-  <!-- Application tracker: kept only in this browser's localStorage, never sent to the server,
-       and hidden from session replay (see maskTextSelector). No resume text is stored. -->
-  <details class="card" id="tracker">
-    <summary><strong id="tracker-head">My applications (0)</strong> <span class="meta">saved only in this browser</span></summary>
-    <p class="meta" id="tracker-empty" style="margin:10px 0 0">Every job you tailor shows up here, so you can track where you've applied. Set a status once you apply.</p>
-    <ul class="apps" id="apps"></ul>
-    <div class="row hidden" id="tracker-actions" style="margin-top:12px;flex-wrap:wrap">
-      <button class="secondary" id="apps-csv">Download CSV</button>
-      <button class="secondary" id="apps-clear">Clear all</button>
-    </div>
-    <p class="meta" style="margin:10px 0 0">Stored in this browser on this device only (not on Tailor's server). Clearing site data or using a private window removes it.</p>
-  </details>
 
   <div class="card">
     <div class="doc-head"><h2>1. Your resume &amp; cover letter</h2><button class="secondary" id="use-sample">Use the sample</button></div>
@@ -97,7 +110,8 @@
         <textarea id="base-cover" rows="8" placeholder="Upload a PDF above, or paste your cover letter here"></textarea>
       </div>
     </div>
-    <p class="meta" style="margin:8px 0 0">Your resume is sent to the AI model to tailor it. Tailor doesn't save it anywhere.</p>
+    <p class="meta hidden" id="saved-note" style="margin:8px 0 0">Filled in from <a href="#resume">My resume</a>.</p>
+    <p class="meta" style="margin:8px 0 0">Your resume is sent to the AI model to tailor it. Tailor's server doesn't save it.</p>
   </div>
 
   <div class="card">
@@ -150,6 +164,49 @@
       <p class="meta" id="usage" style="margin-top:12px"></p>
     </div>
   </div>
+</section>
+
+<!-- Saved items below live only in this browser's localStorage: never sent to Tailor's server,
+     and hidden from session replay (see maskTextSelector). -->
+<section class="page" id="page-applications" hidden>
+  <h1>My applications</h1>
+  <p class="sub">Every job you tailor shows up here. Set a status once you apply.</p>
+  <div class="card">
+    <p class="meta" id="tracker-empty" style="margin:0">Nothing yet. Tailor your resume to a job and it appears here.</p>
+    <ul class="apps" id="apps"></ul>
+    <div class="row hidden" id="tracker-actions" style="margin-top:12px;flex-wrap:wrap">
+      <button class="secondary" id="apps-csv">Download CSV</button>
+      <button class="secondary" id="apps-clear">Clear all</button>
+    </div>
+  </div>
+  <p class="meta">Stored in this browser on this device only (not on Tailor's server). Clearing site data or using a private window removes it.</p>
+</section>
+
+<section class="page" id="page-resume" hidden>
+  <h1>My resume</h1>
+  <p class="sub">Save your resume and cover letter once. Tailor fills them in for every job.</p>
+  <div class="card">
+    <div class="inputs">
+      <div>
+        <label class="lbl" for="saved-resume">Resume</label>
+        <input type="file" id="saved-resume-pdf" accept="application/pdf" aria-label="Upload resume PDF to save" />
+        <textarea id="saved-resume" rows="14" placeholder="Upload a PDF above, or paste your resume here"></textarea>
+      </div>
+      <div>
+        <label class="lbl" for="saved-cover">Cover letter <span class="meta">(optional)</span></label>
+        <input type="file" id="saved-cover-pdf" accept="application/pdf" aria-label="Upload cover letter PDF to save" />
+        <textarea id="saved-cover" rows="14" placeholder="Upload a PDF above, or paste your cover letter here"></textarea>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px;flex-wrap:wrap;align-items:center">
+      <button id="resume-save">Save</button>
+      <button class="secondary" id="resume-delete">Delete saved resume</button>
+      <span class="meta" id="resume-status"></span>
+    </div>
+  </div>
+  <p class="meta">Saved in this browser on this device only, never on Tailor's server. Don't save it on a shared or public computer.</p>
+</section>
+</main>
 </div>
 
 <script>
@@ -280,16 +337,25 @@ pdfToText($("resume-pdf"), $("base-resume"), "resume");
 pdfToText($("cover-pdf"), $("base-cover"), "cover");
 
 let defaults = null;
-fetch("/api/defaults").then(r => r.ok ? r.json() : null).then(d => {
-  defaults = d;
-  if (!d) $("use-sample").classList.add("hidden");
-  else if (d.source === "saved") $("use-sample").textContent = "Use my saved resume";
-}).catch(() => {});
+// "Use my saved resume" when one is saved in this browser (My resume), otherwise "Use the sample"
+// (the fake Alex Placeholder resume from the server, never a real one).
+fetch("/api/defaults").then(r => r.ok ? r.json() : null).then(d => { defaults = d; updateStarterButton(); }).catch(() => {});
+function updateStarterButton() {
+  const saved = loadSaved()?.resume;
+  $("use-sample").textContent = saved ? "Use my saved resume" : "Use the sample";
+  $("use-sample").classList.toggle("hidden", !saved && !defaults);
+}
 $("use-sample").onclick = () => {
-  if (!defaults) return;
-  $("base-resume").value = defaults.resume;
-  $("base-cover").value = defaults.cover;
-  track("resume_added", { kind: "both", method: defaults.source });
+  const saved = loadSaved();
+  if (saved?.resume) {
+    $("base-resume").value = saved.resume; $("base-cover").value = saved.cover || "";
+    $("saved-note").classList.remove("hidden");
+    track("resume_added", { kind: "both", method: "saved" });
+  } else if (defaults) {
+    $("base-resume").value = defaults.resume; $("base-cover").value = defaults.cover;
+    $("saved-note").classList.add("hidden");
+    track("resume_added", { kind: "both", method: "sample" });
+  }
 };
 
 // ---------------------------------------------------------------- application tracker
@@ -319,7 +385,7 @@ function saveApplication(job, url) {
 }
 function renderApps() {
   const apps = loadApps();
-  $("tracker-head").textContent = `My applications (${apps.length})`;
+  $("nav-count").textContent = apps.length;
   $("tracker-empty").classList.toggle("hidden", apps.length > 0);
   $("tracker-actions").classList.toggle("hidden", apps.length === 0);
   $("apps").innerHTML = apps.map(a => {
@@ -351,6 +417,64 @@ $("apps-csv").onclick = () => {
   a.download = "tailor-applications.csv"; a.click(); URL.revokeObjectURL(a.href);
 };
 renderApps();
+
+// ---------------------------------------------------------------- saved resume (My resume)
+// Also only in this browser. Step 1 on the Tailor page is filled from it.
+const RESUME_KEY = "tailor.resume.v1";
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem(RESUME_KEY)); } catch (e) { return null; }
+}
+function fillFromSaved() {
+  const saved = loadSaved();
+  $("saved-resume").value = saved?.resume || "";
+  $("saved-cover").value = saved?.cover || "";
+  // Fill step 1 only when it's empty, so we never overwrite something typed for one job.
+  if (saved?.resume && !$("base-resume").value.trim()) {
+    $("base-resume").value = saved.resume;
+    $("base-cover").value = saved.cover || "";
+  }
+  $("saved-note").classList.toggle("hidden", !(saved?.resume && $("base-resume").value === saved.resume));
+  if (typeof updateStarterButton === "function") updateStarterButton();
+}
+pdfToText($("saved-resume-pdf"), $("saved-resume"), "saved_resume");
+pdfToText($("saved-cover-pdf"), $("saved-cover"), "saved_cover");
+$("resume-save").onclick = () => {
+  const resume = $("saved-resume").value.trim(), cover = $("saved-cover").value.trim();
+  if (!resume) { $("resume-status").textContent = "Add your resume first."; return; }
+  try {
+    localStorage.setItem(RESUME_KEY, JSON.stringify({ resume, cover, saved: new Date().toISOString() }));
+  } catch (e) { $("resume-status").textContent = "This browser won't let Tailor save (private window?)."; return; }
+  $("base-resume").value = resume; $("base-cover").value = cover;  // use it right away
+  fillFromSaved();
+  $("resume-status").textContent = `Saved ${new Date().toLocaleString()}. Tailor will use it for every job.`;
+  track("resume_saved", { has_cover: Boolean(cover) });
+};
+$("resume-delete").onclick = () => {
+  if (!confirm("Delete the resume and cover letter saved in this browser?")) return;
+  const old = loadSaved();
+  if (old?.resume && $("base-resume").value === old.resume) { $("base-resume").value = ""; $("base-cover").value = ""; }
+  try { localStorage.removeItem(RESUME_KEY); } catch (e) {}
+  $("saved-resume").value = ""; $("saved-cover").value = "";
+  fillFromSaved();
+  $("resume-status").textContent = "Deleted from this browser.";
+};
+fillFromSaved();
+const savedOnLoad = loadSaved();
+if (savedOnLoad?.saved) $("resume-status").textContent = `Last saved ${new Date(savedOnLoad.saved).toLocaleString()}.`;
+
+// ---------------------------------------------------------------- pages (left sidebar)
+// #tailor, #applications, #resume. The URL hash keeps the page on reload and makes Back work.
+const PAGES = ["tailor", "applications", "resume"];
+function showPage() {
+  const name = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "tailor";
+  PAGES.forEach(p => { $(`page-${p}`).hidden = p !== name; });
+  document.querySelectorAll(".sidenav a").forEach(a =>
+    a.dataset.page === name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (name === "tailor") fillFromSaved();
+  track("section_viewed", { section: name });
+}
+window.addEventListener("hashchange", () => { showPage(); window.scrollTo(0, 0); });
+showPage();
 
 $("go").onclick = () => { $("paste-box").classList.add("hidden"); run({ url: $("url").value }); };
 $("url").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };

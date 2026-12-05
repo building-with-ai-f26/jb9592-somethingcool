@@ -115,21 +115,15 @@ NO_COVER = "(No cover letter provided. Write a short one using only facts from t
 pdf_limiter = RateLimiter(per_visitor=30, window_s=3600, global_per_day=1_000_000)
 
 
-def load_base(kind: str) -> str:
-    """Your base resume or cover letter, as text.
+def load_sample(kind: str) -> str:
+    """The fake "Alex Placeholder" sample (base_resume.md / base_cover_letter.md).
 
-    Drop a PDF into app/data/ with "resume" or "cover" in its filename and it's used
-    automatically. Otherwise falls back to the markdown file (base_resume.md / base_cover_letter.md).
+    Never a real resume: since Dec 5, people save their own resume in their browser (My resume),
+    so PDFs in app/data/ are no longer read by the app.
     """
-    pdfs = sorted(p for p in DATA_DIR.glob("*.pdf") if kind in p.name.lower())
-    if pdfs:
-        text = "\n".join(page.extract_text() or "" for page in PdfReader(pdfs[0]).pages).strip()
-        if not text:
-            raise FileNotFoundError(f"{pdfs[0].name} has no extractable text (scanned image?). Export it as a text PDF.")
-        return text
     md = DATA_DIR / ("base_resume.md" if kind == "resume" else "base_cover_letter.md")
     if not md.exists():
-        raise FileNotFoundError(f"No {kind} found. Put a PDF with '{kind}' in its name in app/data/.")
+        raise FileNotFoundError(f"No sample {kind} on this server.")
     return md.read_text()
 
 
@@ -144,12 +138,10 @@ def index():
 
 @app.get("/api/defaults")
 def defaults():
-    """Starter resume + cover letter. Locally: your own PDFs/markdown in app/data/.
-    On the live server only the fake sample exists (PDFs are gitignored, never deployed)."""
+    """The fake sample resume + cover letter for "Use the sample". Always the sample, never a real resume."""
     clean = lambda t: re.sub(r"<!--.*?-->\s*", "", t, flags=re.S).strip()
     try:
-        return {"source": "saved" if any(DATA_DIR.glob("*.pdf")) else "sample",
-                "resume": clean(load_base("resume")), "cover": clean(load_base("cover"))}
+        return {"source": "sample", "resume": clean(load_sample("resume")), "cover": clean(load_sample("cover"))}
     except FileNotFoundError:
         return JSONResponse({"error": "No sample resume on this server."}, status_code=404)
 

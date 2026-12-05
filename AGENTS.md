@@ -14,8 +14,8 @@ app/                      Tailor web app (runs locally)
   jobfetch.py             Fetches a job URL → plain text (JSON-LD JobPosting first, then visible text; skips LinkedIn)
   tailor.py               One OpenRouter call + prompt rules; new_numbers() and word_diff() checks run in code
   static/index.html       The whole UI (plain HTML/JS) + PostHog events
-  data/                   Base resume + cover letter. *.pdf with "resume"/"cover" in the name wins over the .md
-                          placeholders. PDFs are gitignored (personal info stays off GitHub).
+  data/                   The fake "Alex Placeholder" sample (.md) behind "Use the sample". Real resumes are
+                          saved in the visitor's browser (My resume page); PDFs here are ignored and gitignored.
   tests/test_tailor.py    Deterministic tests (no network, no API key)
   evals/                  Build 4 model eval: 10 cases, runner, before/after outputs, rubric scores
   requirements.txt        Python dependencies
@@ -33,7 +33,7 @@ SECURITY.md               Build 3 security audit results
 ## 3. Setup & Commands
 - **First-time setup:**
   1. `cp .env.example .env`, then set `OPENROUTER_API_KEY` (secret) and `POSTHOG_KEY` (public `phc_` key; leave empty to turn analytics off).
-  2. Put your resume and cover letter PDFs in `app/data/` (filenames must contain "resume" and "cover").
+  2. To use your own resume, open the app's **My resume** page and save it there (kept in your browser only).
 - **Install dependencies:** handled by `./app/run.sh` on first run (creates `app/.venv`, installs `app/requirements.txt`)
 - **Run locally:** `./app/run.sh` → http://127.0.0.1:8000
 - **Run deterministic tests:** `app/.venv/bin/pytest app/tests`

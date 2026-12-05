@@ -208,6 +208,18 @@ def test_defaults_on_a_server_without_pdfs_is_the_clean_sample(monkeypatch, tmp_
     assert d["source"] == "sample" and d["resume"].startswith("# Alex Placeholder") and "PLACEHOLDER" not in d["cover"]
 
 
+def test_sample_never_serves_a_real_resume_pdf(monkeypatch, tmp_path):
+    # Dec 5: locally, "Use the sample" loaded the owner's real resume PDF from app/data.
+    # The sample must always be the fake one; a real resume is saved in the browser (My resume).
+    client, main = _client(monkeypatch)
+    (tmp_path / "base_resume.md").write_text("# Alex Placeholder\n")
+    (tmp_path / "base_cover_letter.md").write_text("Dear team,\n")
+    (tmp_path / "Real Person - Resume.pdf").write_bytes(b"%PDF-1.4 not really parsed")
+    monkeypatch.setattr(main, "DATA_DIR", tmp_path)
+    d = client.get("/api/defaults").json()
+    assert d["source"] == "sample" and d["resume"].startswith("# Alex Placeholder")
+
+
 def test_pdf_text_rejects_non_pdfs_and_huge_files(monkeypatch):
     import base64
 
