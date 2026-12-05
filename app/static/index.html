@@ -15,14 +15,16 @@
         person_profiles: "identified_only",
         // Session replay: hide ALL results (resume, cover letter, diff, and the changes/gaps/
         // keyword lists, which quote the resume) plus the pasted job text. Inputs are masked by default.
-        session_recording: { maskTextSelector: "#results, #job-text" },
+        // The application tracker (#tracker) is hidden too: it lists the jobs someone applied to.
+        session_recording: { maskTextSelector: "#results, #job-text, #tracker" },
       });
     }
     // Safe to call even when PostHog is off. Never send resume or cover letter text.
     function track(event, props) { if (POSTHOG_ON) posthog.capture(event, props); }
   </script>
   <style>
-    :root { --bg:#fafafa; --card:#fff; --text:#111827; --muted:#4b5563; --border:#e5e7eb; --accent:#1d63dc; --warn-bg:#fff7ed; --warn:#9a3412; }
+    /* Ink & Teal palette (Dec 5). Every text/background pair checked for WCAG AA contrast (4.5:1+). */
+    :root { --bg:#F7F7F5; --card:#fff; --text:#1F2933; --muted:#52606D; --border:#E4E4DF; --accent:#0F766E; --tag-bg:#E0F2EF; --tag-text:#115E59; --warn-bg:#FEF3E2; --warn:#92400E; }
     * { box-sizing: border-box; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
     .wrap { max-width:1200px; margin:0 auto; padding:32px 24px 64px; }
@@ -47,19 +49,39 @@
     .lbl { font-weight:600; font-size:14px; }
     .doc-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
     h2 { font-size:17px; margin:0; }
-    .tags span { display:inline-block; background:#eff6ff; color:#1e40af; font-size:12px; padding:2px 8px; border-radius:999px; margin:2px 4px 2px 0; }
+    .tags span { display:inline-block; background:var(--tag-bg); color:var(--tag-text); font-size:12px; padding:2px 8px; border-radius:999px; margin:2px 4px 2px 0; }
     .warn { background:var(--warn-bg); color:var(--warn); border-radius:8px; padding:10px 12px; margin-top:12px; }
     ul { margin:8px 0 0; padding-left:20px; }
     .meta { font-size:12px; color:var(--muted); }
     .diff { white-space:pre-wrap; font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; margin-top:12px; }
     .diff .add { background:#dcfce7; color:#166534; }
     .diff .del { background:#fee2e2; color:#991b1b; text-decoration:line-through; }
+    summary { cursor:pointer; }
+    .apps { list-style:none; padding:0; margin:10px 0 0; }
+    .apps li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:10px 0; border-top:1px solid var(--border); }
+    .apps .what { flex:1 1 220px; min-width:0; overflow-wrap:anywhere; }
+    .apps a { color:var(--accent); font-weight:600; }
+    .apps select { padding:6px 8px; font-size:14px; border:1px solid var(--border); border-radius:6px; background:var(--card); color:var(--text); }
+    .apps .remove { background:none; color:var(--muted); padding:4px 8px; font-weight:400; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Tailor</h1>
   <p class="sub">Paste a job posting URL. Get your own resume and cover letter tailored to it. Nothing invented.</p>
+
+  <!-- Application tracker: kept only in this browser's localStorage, never sent to the server,
+       and hidden from session replay (see maskTextSelector). No resume text is stored. -->
+  <details class="card" id="tracker">
+    <summary><strong id="tracker-head">My applications (0)</strong> <span class="meta">saved only in this browser</span></summary>
+    <p class="meta" id="tracker-empty" style="margin:10px 0 0">Every job you tailor shows up here, so you can track where you've applied. Set a status once you apply.</p>
+    <ul class="apps" id="apps"></ul>
+    <div class="row hidden" id="tracker-actions" style="margin-top:12px;flex-wrap:wrap">
+      <button class="secondary" id="apps-csv">Download CSV</button>
+      <button class="secondary" id="apps-clear">Clear all</button>
+    </div>
+    <p class="meta" style="margin:10px 0 0">Stored in this browser on this device only (not on Tailor's server). Clearing site data or using a private window removes it.</p>
+  </details>
 
   <div class="card">
     <div class="doc-head"><h2>1. Your resume &amp; cover letter</h2><button class="secondary" id="use-sample">Use the sample</button></div>
@@ -135,6 +157,8 @@ const $ = (id) => document.getElementById(id);
 let company = "job";
 
 function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+// For attribute values: also escape quotes, so text can't break out of href="..." or aria-label="...".
+function escAttr(s) { return esc(s).replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
 async function run(payload) {
   payload.resume_text = $("base-resume").value;
@@ -172,6 +196,7 @@ async function run(payload) {
       return;
     }
     render(data);
+    saveApplication(data.job || {}, payload.url);
     const seconds = Math.round((performance.now() - t0) / 1000);
     track("tailor_succeeded", {
       source, job_host: host, seconds,
@@ -266,6 +291,66 @@ $("use-sample").onclick = () => {
   $("base-cover").value = defaults.cover;
   track("resume_added", { kind: "both", method: defaults.source });
 };
+
+// ---------------------------------------------------------------- application tracker
+// Lives only in this browser (localStorage). Each entry: date, role, company, job link, status.
+// Never sent to the server; PostHog gets only "an application was saved / status changed".
+const APPS_KEY = "tailor.applications.v1";
+const STATUSES = ["Tailored", "Applied", "Interview", "Offer", "Rejected"];
+
+function loadApps() {
+  try { return JSON.parse(localStorage.getItem(APPS_KEY)) || []; } catch (e) { return []; }
+}
+function storeApps(apps) {
+  try { localStorage.setItem(APPS_KEY, JSON.stringify(apps)); } catch (e) { /* private mode or storage blocked */ }
+  renderApps();
+}
+function saveApplication(job, url) {
+  const apps = loadApps();
+  let link = "";
+  try { const u = new URL((url || "").trim()); if (u.protocol === "http:" || u.protocol === "https:") link = u.href; } catch (e) {}
+  const role = job.role || "Untitled role", company = job.company || "";
+  // Tailoring the same posting again updates it instead of adding a duplicate.
+  const same = apps.find(a => (link && a.url === link) || (!link && a.role === role && a.company === company));
+  const entry = same || { id: Date.now().toString(36), url: link, status: "Tailored" };
+  Object.assign(entry, { date: new Date().toISOString(), role, company });
+  storeApps([entry, ...apps.filter(a => a !== entry)]);  // newest first
+  track("application_saved", { total: apps.length });
+}
+function renderApps() {
+  const apps = loadApps();
+  $("tracker-head").textContent = `My applications (${apps.length})`;
+  $("tracker-empty").classList.toggle("hidden", apps.length > 0);
+  $("tracker-actions").classList.toggle("hidden", apps.length === 0);
+  $("apps").innerHTML = apps.map(a => {
+    const title = `${esc(a.role)}${a.company ? " · " + esc(a.company) : ""}`;
+    // Only http(s) links are saved (checked in saveApplication), and attributes are escaped.
+    const name = a.url ? `<a href="${escAttr(a.url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<strong>${title}</strong>`;
+    const opts = STATUSES.map(s => `<option${s === a.status ? " selected" : ""}>${s}</option>`).join("");
+    return `<li data-id="${escAttr(a.id)}"><span class="what">${name}<br><span class="meta">Tailored ${new Date(a.date).toLocaleDateString()}</span></span>
+      <select aria-label="Status for ${escAttr(a.role)}">${opts}</select><button class="remove" aria-label="Remove ${escAttr(a.role)}">Remove</button></li>`;
+  }).join("");
+}
+$("apps").onchange = (e) => {
+  const id = e.target.closest("li")?.dataset.id, apps = loadApps(), a = apps.find(x => x.id === id);
+  if (!a) return;
+  a.status = e.target.value; storeApps(apps);
+  track("application_status_changed", { status: a.status });
+};
+$("apps").onclick = (e) => {
+  if (!e.target.classList.contains("remove")) return;
+  const id = e.target.closest("li").dataset.id;
+  storeApps(loadApps().filter(x => x.id !== id));
+};
+$("apps-clear").onclick = () => { if (confirm("Remove every saved application from this browser?")) storeApps([]); };
+$("apps-csv").onclick = () => {
+  const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["Date", "Role", "Company", "Status", "Link"], ...loadApps().map(a => [a.date.slice(0, 10), a.role, a.company, a.status, a.url])];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(",")).join("\n")], { type: "text/csv" }));
+  a.download = "tailor-applications.csv"; a.click(); URL.revokeObjectURL(a.href);
+};
+renderApps();
 
 $("go").onclick = () => { $("paste-box").classList.add("hidden"); run({ url: $("url").value }); };
 $("url").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };

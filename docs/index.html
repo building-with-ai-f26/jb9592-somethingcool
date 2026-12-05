@@ -16,15 +16,16 @@
   </script>
 
   <style>
+    /* Ink & Teal palette (Dec 5), same as the app. */
     :root {
-      --bg: #fafafa;
+      --bg: #F7F7F5;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #e5e7eb;
-      --accent: #1d63dc;
-      --tag-bg: #eff6ff;
-      --tag-text: #1e40af;
+      --text: #1F2933;
+      --muted: #52606D;
+      --border: #E4E4DF;
+      --accent: #0F766E;
+      --tag-bg: #E0F2EF;
+      --tag-text: #115E59;
     }
     * { box-sizing: border-box; }
     body {
@@ -105,7 +106,7 @@
     }
     p, ul {
       margin: 0 0 12px;
-      color: #1f2937;
+      color: var(--text);
     }
     .grid-2 {
       display: grid;
@@ -143,6 +144,7 @@
       font-size: 13px;
       color: var(--muted);
     }
+    a { color: var(--accent); }
     .table-wrap { overflow-x: auto; }
     table.score { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0 16px; }
     table.score th, table.score td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
@@ -191,7 +193,7 @@
 
       <h3>2. Scope & Explicit Non-Goals</h3>
       <ul>
-        <li><strong>In Scope (Core Workflow):</strong> Resume in (PDF upload, paste, or the sample) + job URL in → fetch the posting and pull out the role, company, must-have skills, and keywords → rewrite that resume and cover letter to match → show what changed → download. Text that isn't a job posting (a recipe, an article) gets a clear "paste a job posting" message instead of a fake result (PRD v4).</li>
+        <li><strong>In Scope (Core Workflow):</strong> Resume in (PDF upload, paste, or the sample) + job URL in → fetch the posting and pull out the role, company, must-have skills, and keywords → rewrite that resume and cover letter to match → show what changed → download. Text that isn't a job posting (a recipe, an article) gets a clear "paste a job posting" message instead of a fake result (PRD v4). A private "My applications" list in the browser keeps track of every job tailored and its status (Dec 5).</li>
         <li><strong>Out of Scope #1:</strong> No auto-applying. Tailor hands me documents; I decide where they go.</li>
         <li><strong>Out of Scope #2:</strong> No LinkedIn account connection or LinkedIn scraping. If a posting page is blocked, I paste the description in.</li>
         <li><strong>Out of Scope #3:</strong> No inventing experience. Tailor only reframes and reorders what's already in my resume. No new skills, titles, metrics, or employers.</li>
@@ -367,6 +369,7 @@
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
         <ul>
+          <li><strong>Shipped Dec 5:</strong> (1) <strong>"My applications" tracker:</strong> every job you tailor is saved with its date, role, company and link, and you can set a status (Tailored → Applied → Interview → Offer / Rejected), remove entries or download a CSV. With no sign-in, it lives only in the visitor's browser: it never reaches Tailor's server, stores no resume text, and is hidden from PostHog session replay. That's a direct response to the Build 4 tester who wouldn't use his real resume because he knew the session was tracked. Limit: one browser, one device; clearing site data removes it. (2) <strong>New "Ink &amp; Teal" color palette</strong> on the app and this page, with every text color checked for readable contrast (WCAG AA, 4.5:1 or better). Checked in a browser with a saved result ($0): duplicates merge, status survives a reload, the CSV is correct, it fits a phone screen, and a job link containing quotes can't inject code into the page.</li>
           <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
           <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
           <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
