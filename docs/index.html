@@ -370,9 +370,19 @@
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
         <ul>
           <li><strong>Shipped Dec 5:</strong> (1) <strong>"My applications" tracker:</strong> every job you tailor is saved with its date, role, company and link, and you can set a status (Tailored → Applied → Interview → Offer / Rejected), remove entries or download a CSV. With no sign-in, it lives only in the visitor's browser: it never reaches Tailor's server, stores no resume text, and is hidden from PostHog session replay. That's a direct response to the Build 4 tester who wouldn't use his real resume because he knew the session was tracked. Limit: one browser, one device; clearing site data removes it. (2) <strong>New "Ink &amp; Teal" color palette</strong> on the app and this page, with every text color checked for readable contrast (WCAG AA, 4.5:1 or better). Checked in a browser with a saved result ($0): duplicates merge, status survives a reload, the CSV is correct, it fits a phone screen, and a job link containing quotes can't inject code into the page.</li>
-          <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
+          <li><strong>Launch Ops & Safety (Dec 5–6):</strong>
+            <ul>
+              <li><strong>Keys:</strong> the OpenRouter key lives only in Render's environment variables and my local <code>.env</code> (never committed). Dec 5: searched the full Git history and the live page for real key patterns; none found. The only key in the page is PostHog's public <code>phc_</code> key, which is public by design.</li>
+              <li><strong>Spending cap:</strong> $20 hard limit on the OpenRouter key, plus 5 runs per visitor per hour and a site-wide daily cap. <code>scripts/security_check.sh</code> on the live URL: 25 of 30 calls in a row returned 429.</li>
+              <li><strong>Deploy checks before every push:</strong> 29 deterministic tests pass, <code>pip-audit</code> finds no known vulnerabilities, security check passes locally.</li>
+              <li><strong>Logs:</strong> Render's build log shows the dependency install and "Build successful" (46 s build); the runtime log shows each request, including the 429s from the rate-limit test. Visitor IP addresses are blacked out below.</li>
+              <li><strong>Rollback drill (Dec 6): 33 seconds.</strong> Rolled back from the Dec 5 release to the Dec 2 one in the Render dashboard (Deploys → previous deploy → Rollback), confirmed the old page was live, then redeployed the latest commit.</li>
+            </ul>
+            <img src="assets/build5_render_build_logs.png" alt="Render build log for the Dec 5 deploy: packages installed, upload, Build successful" style="width:100%;border:1px solid var(--border);border-radius:8px;margin-top:8px;" />
+            <img src="assets/build5_render_runtime_logs.png" alt="Render runtime log: POST /api/tailor returning 429 Too Many Requests during the rate-limit test, then normal page loads" style="width:100%;border:1px solid var(--border);border-radius:8px;margin-top:8px;" />
+            <img src="assets/build5_render_rollback.png" alt="Render deploy page: Rolled back by you via Dashboard, Dec 6 at 1:41:42 PM, service live again" style="width:100%;border:1px solid var(--border);border-radius:8px;margin-top:8px;" /></li>
           <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Cost & time this week:</strong> $0 in AI runs for development (every app check used a saved result instead of the model) + Claude Code coding agent · 3.5 hours</li>
         </ul>
       </div>
     </section>
